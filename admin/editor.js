@@ -143,9 +143,9 @@
   }
 
   /* ---------- Image dialog ---------- */
-  var imgDlg = $("#pe-img"), imgTarget = null, pending = null;
+  var imgDlg = $("#pe-img"), imgTarget = null, pending = null, pendingCut = false;
   function openImage(img) {
-    imgTarget = img; pending = null;
+    imgTarget = img; pending = null; pendingCut = false;
     $("#pi-prev").src = img.getAttribute("src");
     $("#pi-alt").value = img.getAttribute("alt") || "";
     var fig = img.closest("figure[data-caption]");
@@ -157,13 +157,15 @@
     var f = this.files[0]; if (!f) return;
     if (!/^image\/(webp|jpeg|png)$/.test(f.type)) { toast("Photo WEBP, JPG ou PNG uniquement.", true); return; }
     if (f.size > 5 * 1024 * 1024) { toast("Photo trop lourde (max 5 Mo).", true); return; }
-    window.AAM_IMG.prepare(f).then(function (d) { pending = d; $("#pi-prev").src = d; }).catch(function (e) { toast(e.message, true); });
+    // photos on a coloured plate are cut-outs: remove the plain background of the new one too
+    var plate = imgTarget.closest(".plate:not(.is-photo)");
+    window.AAM_IMG.prepare(f).then(function (d) { return plate ? window.AAM_IMG.cut(d).catch(function () { return null; }).then(function (c) { pendingCut = !!c; if (!c) toast("Fond non uni : la photo est gardée telle quelle.", true); return c || d; }) : d; }).then(function (d) { pending = d; $("#pi-prev").src = d; }).catch(function (e) { toast(e.message, true); });
   });
   $$("[data-close-img]").forEach(function (b) { b.addEventListener("click", function () { imgDlg.close(); }); });
   $("#pi-ok").addEventListener("click", function () {
     var btn = this; btn.disabled = true;
     var key = imgTarget.getAttribute("data-edit");
-    var up = pending ? api("POST", "/api/upload", { dataUrl: pending, name: "page-" + key }).then(function (r) { return r.path; }) : Promise.resolve(null);
+    var up = pending ? api("POST", "/api/upload", { dataUrl: pending, name: "page-" + key + (pendingCut ? " cut" : "") }).then(function (r) { return r.path; }) : Promise.resolve(null);
     up.then(function (p) {
       var e = edits.images[key] || {};
       if (p) { e.src = p; imgTarget.src = p; imgTarget.removeAttribute("srcset"); }

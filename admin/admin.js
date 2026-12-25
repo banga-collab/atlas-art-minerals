@@ -143,7 +143,7 @@
     });
     $("#rows").innerHTML = list.map(function (p) {
       return '<tr data-id="' + esc(p.id) + '">' +
-        '<td><div class="thumb ' + esc(p.bg) + '">' + (p.img ? '<img src="' + esc(src(p.img)) + '" alt="" loading="lazy">' : "") + "</div></td>" +
+        '<td><div class="thumb ' + (isCut({ path: p.img }) ? plateCls(true, p.family) : esc(p.bg)) + '">' + (p.img ? '<img src="' + esc(src(p.img)) + '" alt="" loading="lazy">' : "") + "</div></td>" +
         '<td class="nm">' + esc(p.name) + ((p.variants && p.variants.length) || p.description ? "<small>" + (p.variants && p.variants.length ? p.variants.length + " taille(s) · " : "") + esc(p.description || "") + "</small>" : "") + "</td>" +
         "<td>" + esc(famName[p.family] || p.family) + "</td><td>" + esc(p.finish) + '</td><td class="muted">' + esc(p.ref || "—") + "</td>" +
         '<td style="text-align:center"><button class="star" type="button" data-star aria-pressed="' + (p.featured ? "true" : "false") + '" aria-label="Vedette : ' + esc(p.name) + '">★</button></td>' +
@@ -171,18 +171,62 @@
 
   /* ---------- Edit dialog ---------- */
   var dlg = $("#edit"), editing = null, gal = [];   // gal: [{ path }] or [{ dataUrl, name }] (not uploaded yet); gal[0] = main photo
+  function sizeNames(vs) { return vs.map(function (v) { return v.size; }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).join(" · ").slice(0, 200); }
+  var sizes = [];   // [{ v: the size as saved, g: its photo in the gallery }]
   function galSrc(g) { return g.dataUrl || src(g.path); }
+  /* a cut-out piece has a transparent background and "-cut" in its file name: the site puts it on the family colour */
+  function isCut(g) { return g.dataUrl ? !!g.cut : /-cut(-[0-9a-f]{6})?\.(webp|png)$/i.test(g.path || ""); }
+  function plateCls(cut, fam) { return cut ? "cut f-" + esc(fam) : ""; }
+  /* ---------- Sizes table ---------- */
+  var SZ = [["size", "Taille", 5], ["ref", "Réf.", 9], ["l", "Long.", 5], ["w", "Larg.", 5], ["h", "Haut.", 5], ["weight", "Poids (g)", 6], ["price", "Prix public", 7]];
+  function renderSizes() {
+    $("#e-vars").innerHTML = "<div class='row-gap'><b>Tailles</b><span class='muted small'>dimensions en cm</span></div>" + (sizes.length ? "<div class='table-wrap'><table class='sz'><thead><tr>" + SZ.map(function (c) { return "<th>" + c[1] + "</th>"; }).join("") + "<th>Photo</th><th></th></tr></thead><tbody>" +
+      sizes.map(function (z, i) {
+        return "<tr data-si='" + i + "'>" + SZ.map(function (c) { var x = z.v[c[0]]; return "<td><input data-sk='" + c[0] + "' style='width:" + (c[2] + 2) + "ch'" + (c[0] === "size" || c[0] === "ref" ? " maxlength='40'" : " inputmode='decimal'") + " value='" + esc(x === undefined ? "" : x) + "' aria-label='" + c[1] + " (taille " + (i + 1) + ")'></td>"; }).join("") +
+          "<td><select data-sg aria-label='Photo de la taille " + (i + 1) + "'><option value=''>—</option>" + gal.map(function (g, k) { return "<option value='" + k + "'" + (z.g === g ? " selected" : "") + ">Photo " + (k + 1) + "</option>"; }).join("") + "</select></td><td><button type='button' class='x' data-srm aria-label='Supprimer cette taille'>×</button></td></tr>";
+      }).join("") + "</tbody></table></div>" : "<p class='muted small'>Une seule taille : utilisez les champs plus haut, ou ajoutez des tailles ici.</p>") + "<button type='button' class='ghost' id='sz-add'>+ Ajouter une taille</button>";
+  }
+  $("#e-vars").addEventListener("input", function (e) {
+    var tr = e.target.closest("[data-si]"); if (!tr) return; var z = sizes[+tr.getAttribute("data-si")], k = e.target.getAttribute("data-sk");
+    if (k) { var t = e.target.value.trim(); if (k !== "size" && k !== "ref") t = t.replace(",", "."); if (t) z.v[k] = t; else delete z.v[k]; }
+    else if (e.target.hasAttribute("data-sg")) z.g = e.target.value === "" ? null : gal[+e.target.value];
+  });
+  $("#e-vars").addEventListener("click", function (e) {
+    if (e.target.closest("#sz-add")) { sizes.push({ v: {}, g: null }); renderSizes(); var last = $$("#e-vars [data-sk=size]").pop(); if (last) last.focus(); }
+    var rm = e.target.closest("[data-srm]"); if (rm) { sizes.splice(+rm.closest("[data-si]").getAttribute("data-si"), 1); renderSizes(); }
+  });
   function renderGal() {
     var bg = $("#e-bg").value;
-    setPhoto(gal[0] ? galSrc(gal[0]) : "", bg);
+    var fam = $("#e-family").value;
+    setPhoto(gal[0] ? galSrc(gal[0]) : "", gal[0] && isCut(gal[0]) ? plateCls(true, fam) : bg);
     $("#e-gal").innerHTML = gal.map(function (g, i) {
-      return '<div class="g-item' + (i === 0 ? " main" : "") + '" data-i="' + i + '"><span class="ph ' + esc(bg) + '"><img src="' + esc(galSrc(g)) + '" alt=""></span>' +
+      return '<div class="g-item' + (i === 0 ? " main" : "") + '" data-i="' + i + '"><span class="ph ' + (isCut(g) ? plateCls(true, fam) : esc(bg)) + '"><img src="' + esc(galSrc(g)) + '" alt=""></span>' +
         '<span class="g-acts">' + (i === 0 ? '<b title="Photo principale">★</b>' : '<button type="button" class="mini" data-g="main" title="Mettre en photo principale" aria-label="Photo principale">★</button>') +
         (i > 0 ? '<button type="button" class="mini" data-g="left" aria-label="Avancer" title="Avancer">‹</button>' : "") + (i < gal.length - 1 ? '<button type="button" class="mini" data-g="right" aria-label="Reculer" title="Reculer">›</button>' : "") +
+        '<button type="button" class="mini" data-g="cut" aria-pressed="' + isCut(g) + '" title="' + (isCut(g) ? "Remettre le fond d'origine" : "Enlever le fond") + '" aria-label="' + (isCut(g) ? "Remettre le fond d'origine" : "Enlever le fond") + '">✂</button>' +
         '<button type="button" class="mini danger-t" data-g="rm" aria-label="Retirer cette photo">×</button></span>' + (g.dataUrl ? '<small class="g-new">nouvelle</small>' : "") + "</div>";
     }).join("");
+    renderSizes();
   }
-  function addPrepared(dataUrl, name) { gal.push({ dataUrl: dataUrl, name: name }); renderGal(); }
+  /* new photo: the plain background is removed when the photo allows it, and the original is kept for ✂ */
+  function addPrepared(dataUrl, name) {
+    var g = { dataUrl: dataUrl, name: name, orig: dataUrl }; gal.push(g);
+    if (!$("#ph-auto").checked) { renderGal(); return Promise.resolve(); }
+    return window.AAM_IMG.cut(dataUrl).then(function (c) { if (c) { g.dataUrl = c; g.cut = true; } renderGal(); }, function () { renderGal(); });
+  }
+  function toggleCut(g, btn) {
+    btn.disabled = true;
+    if (isCut(g)) {
+      if (g.orig) { g.dataUrl = g.orig; g.cut = false; return renderGal(); }
+      if (g.wasPath) { g.path = g.wasPath; delete g.dataUrl; delete g.cut; return renderGal(); }
+      btn.disabled = false; return toast("La photo d'origine n'est pas liée à cette fiche : ajoutez-la avec « + Ajouter des photos » ou depuis la médiathèque.", true);
+    }
+    window.AAM_IMG.cut(g.dataUrl || src(g.path)).then(function (c) {
+      if (!c) { btn.disabled = false; return toast("Le fond de cette photo n'est pas assez uni pour être enlevé. Elle reste comme elle est.", true); }
+      if (g.path) { g.wasPath = g.path; delete g.path; }
+      g.dataUrl = c; g.cut = true; renderGal(); toast("Fond enlevé. Cliquez « Enregistrer » pour garder.");
+    }).catch(function (e) { btn.disabled = false; toast(e.message, true); });
+  }
   function finishesList() {
     var s = {}; products.forEach(function (p) { if (p.finish) s[p.finish] = 1; });
     $("#finishes").innerHTML = Object.keys(s).map(function (f) { return '<option value="' + esc(f) + '">'; }).join("");
@@ -201,25 +245,24 @@
     var d = p || { name: "", family: ($("#fam-filter").value || "light"), finish: "White selenite", ref: "", sizes: "", description: "", bg: "white", featured: 0, img: "" };
     $("#e-name").value = d.name; $("#e-family").value = d.family; $("#e-finish").value = d.finish; $("#e-ref").value = d.ref || "";
     $("#e-sizes").value = d.sizes || ""; $("#e-desc").value = d.description || ""; $("#e-bg").value = d.bg; $("#e-feat").checked = !!d.featured;
-    $("#e-long").value = d.longDescription || "";
+    $("#e-long").value = d.longDescription || ""; $("#e-price").value = d.price || ""; $("#e-set").value = d.set || ""; $("#e-moq").value = d.moq || ""; $("#e-carton").value = d.cartonQty || ""; $("#e-lead").value = d.leadTime || "";
     var vs = d.variants || [], cats = [d.retailCat, d.retailSub, d.retailSubsub].filter(Boolean).join(" › "), ws = [d.wsCat, d.wsSub].filter(Boolean).join(" › ");
-    var nv = function (x) { return x === undefined || x === "" ? "—" : esc(x); };
-    $("#e-vars").hidden = !vs.length && !cats && !ws && !d.status;
-    $("#e-vars").innerHTML = (cats ? "<p><b>Retail</b> : " + esc(cats) + "</p>" : "") + (ws ? "<p><b>Wholesale</b> : " + esc(ws) + "</p>" : "") + (d.status ? "<p><b>Statut</b> : " + esc(d.status) + "</p>" : "") +
-      (vs.length ? "<b>" + vs.length + " taille(s) importée(s) depuis Excel</b><div class='table-wrap'><table><thead><tr><th>Taille</th><th>Réf.</th><th>Poids g</th><th>Produit L×l×H cm</th><th>Emballage cm</th><th>Poids emb. g</th><th>Volume</th></tr></thead><tbody>" +
-        vs.map(function (v) { return "<tr><td>" + nv(v.size) + "</td><td>" + nv(v.ref) + "</td><td>" + nv(v.weight) + "</td><td>" + [v.l, v.w, v.h].map(nv).join(" × ") + "</td><td>" + [v.pl, v.pw, v.ph].map(nv).join(" × ") + "</td><td>" + nv(v.packWeight) + "</td><td>" + nv(v.volume) + "</td></tr>"; }).join("") +
-        "</tbody></table></div><p class='muted small'>Pour modifier les tailles, corrigez le fichier Excel et réimportez-le (les produits sont mis à jour par référence ou par nom).</p>" : "");
+    $("#e-meta").hidden = !cats && !ws && !d.status;
+    $("#e-meta").innerHTML = (cats ? "<p><b>Retail</b> : " + esc(cats) + "</p>" : "") + (ws ? "<p><b>Wholesale</b> : " + esc(ws) + "</p>" : "") + (d.status ? "<p><b>Statut</b> : " + esc(d.status) + "</p>" : "");
     gal = []; [d.img].concat(d.images || []).forEach(function (u) { if (u && !gal.some(function (g) { return g.path === u; })) gal.push({ path: u }); });
+    vs.forEach(function (v) { if (v.img && !gal.some(function (g) { return g.path === v.img; })) gal.push({ path: v.img }); });
+    sizes = vs.map(function (v) { return { v: Object.assign({}, v), g: gal.filter(function (g) { return g.path === v.img; })[0] || null }; });
     renderGal();
     dlg.showModal(); $("#e-name").focus();
   }
   $("#add").addEventListener("click", function () { openEdit(null); });
   $$("[data-close]", dlg).forEach(function (b) { b.addEventListener("click", function () { dlg.close(); }); });
-  $("#e-bg").addEventListener("change", renderGal);
+  $("#e-bg").addEventListener("change", renderGal); $("#e-family").addEventListener("change", renderGal);
   $("#e-gal").addEventListener("click", function (e) {
     var b = e.target.closest("[data-g]"); if (!b) return;
     var i = +b.closest("[data-i]").getAttribute("data-i"), act = b.getAttribute("data-g"), g = gal[i];
-    if (act === "rm") gal.splice(i, 1);
+    if (act === "cut") return toggleCut(g, b);
+    if (act === "rm") { gal.splice(i, 1); sizes.forEach(function (z) { if (z.g === g) z.g = null; }); }
     if (act === "main") { gal.splice(i, 1); gal.unshift(g); }
     if (act === "left" && i > 0) { gal[i] = gal[i - 1]; gal[i - 1] = g; }
     if (act === "right" && i < gal.length - 1) { gal[i] = gal[i + 1]; gal[i + 1] = g; }
@@ -232,7 +275,7 @@
     btn.disabled = true; btn.textContent = "Récupération…";
     api("POST", "/api/fetch-image", { url: u }).then(function (r) { return fetch(r.dataUrl); }).then(function (res) { return res.blob(); })
       .then(function (b) { return window.AAM_IMG.prepare(new File([b], "photo", { type: b.type })); })
-      .then(function (d) { addPrepared(d, $("#e-name").value || "photo"); $("#e-link-url").value = ""; $("#e-link").hidden = true; toast("Photo ajoutée. Cliquez « Enregistrer » pour la garder."); })
+      .then(function (d) { return addPrepared(d, $("#e-name").value || "photo"); }).then(function () { $("#e-link-url").value = ""; $("#e-link").hidden = true; toast("Photo ajoutée. Cliquez « Enregistrer » pour la garder."); })
       .catch(function (err) { toast(err.message, true); }).then(function () { btn.disabled = false; btn.textContent = "Récupérer"; });
   }
   $("#e-link-go").addEventListener("click", fetchLink);
@@ -242,7 +285,7 @@
     files.reduce(function (chain, file) {
       return chain.then(function () {
         if (!/^image\/(webp|jpeg|png)$/.test(file.type)) { toast(file.name + " : WEBP, JPG ou PNG uniquement.", true); return; }
-        return window.AAM_IMG.prepare(file).then(function (dataUrl) { addPrepared(dataUrl, $("#e-name").value || file.name.replace(/\.\w+$/, "")); }).catch(function (er) { toast(file.name + " : " + er.message, true); });
+        return window.AAM_IMG.prepare(file).then(function (dataUrl) { return addPrepared(dataUrl, $("#e-name").value || file.name.replace(/\.\w+$/, "")); }).catch(function (er) { toast(file.name + " : " + er.message, true); });
       });
     }, Promise.resolve());
   });
@@ -254,11 +297,13 @@
     var btn = $("#e-save"); btn.disabled = true;
     // upload the new photos one by one, keeping the order chosen in the gallery
     var up = gal.reduce(function (chain, g) {
-      return chain.then(function () { if (!g.dataUrl) return; return api("POST", "/api/upload", { dataUrl: g.dataUrl, name: name }).then(function (r) { g.path = r.path; delete g.dataUrl; }); });
+      return chain.then(function () { if (!g.dataUrl) return; return api("POST", "/api/upload", { dataUrl: g.dataUrl, name: name.slice(0, 110) + (g.cut ? " cut" : "") }).then(function (r) { g.path = r.path; delete g.dataUrl; }); });
     }, Promise.resolve());
     up.then(function () {
       var paths = gal.map(function (g) { return g.path; }).filter(Boolean);
-      var data = { name: name, family: $("#e-family").value, finish: $("#e-finish").value.trim(), ref: $("#e-ref").value.trim(), sizes: $("#e-sizes").value.trim(), description: $("#e-desc").value.trim(), longDescription: $("#e-long").value.trim(), bg: $("#e-bg").value };
+      var data = { name: name, family: $("#e-family").value, finish: $("#e-finish").value.trim(), ref: $("#e-ref").value.trim(), sizes: $("#e-sizes").value.trim(), description: $("#e-desc").value.trim(), longDescription: $("#e-long").value.trim(), bg: $("#e-bg").value, price: $("#e-price").value.trim().replace(",", "."), set: $("#e-set").value.trim(), moq: $("#e-moq").value.trim(), cartonQty: $("#e-carton").value.trim(), leadTime: $("#e-lead").value.trim() };
+      data.variants = sizes.map(function (z) { var v = Object.assign({}, z.v); if (z.g && z.g.path) v.img = z.g.path; else delete v.img; return v; }).filter(function (v) { return Object.keys(v).some(function (k) { return v[k] !== "" && k !== "img"; }); });
+      if (data.variants.length) data.sizes = sizeNames(data.variants) || data.sizes;
       if (editing) {
         Object.assign(editing, data); editing.img = paths[0] || ""; editing.images = paths;
         editing.featured = $("#e-feat").checked ? (editing.featured || nextFeatured()) : 0;
@@ -326,6 +371,9 @@
     ["status", "Statut", ["current status", "status", "statut", "etat"], []],
     ["description", "Description courte", ["description short", "short description", "short", "description courte", "description", "desc"], ["long"]],
     ["longDescription", "Description longue", ["description long", "long description", "long", "description longue", "details"], []],
+    ["price", "Prix public (par taille)", ["retail price", "public price", "prix public", "prix de vente", "pvp", "msrp", "rrp", "price", "prix"], ["wholesale", "gros", "trade", "pro"]],
+    ["moq", "Minimum de commande pro", ["moq", "minimum order", "minimum", "min order", "qte min"], []],
+    ["cartonQty", "Pièces par carton", ["carton qty", "pcs per carton", "case pack", "pieces per carton", "carton", "colisage"], []],
     ["featured", "Vedette", ["vedette", "featured", "best seller", "bestseller", "top"], []]
   ];
   function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/º/g, "").replace(/[^a-z0-9#]+/g, " ").trim(); }
@@ -575,20 +623,21 @@
       var name = first("name"); if (!name) return null;
       var variants = gr.rows.map(function (row) {
         var v = { size: s(row, "size"), ref: s(row, "ref") };
-        ["weight", "l", "w", "h", "pl", "pw", "ph", "packWeight", "volume"].forEach(function (k) { var x = g(row, k); if (x !== "" && x != null) v[k] = x; });
+        ["weight", "l", "w", "h", "pl", "pw", "ph", "packWeight", "volume", "price"].forEach(function (k) { var x = g(row, k); if (x !== "" && x != null) v[k] = x; });
         v._img = rowImage(row);
         return v;
       }).filter(function (v) { return v.size || v.ref || v.weight || v.l || v._img; });
       var refs = variants.map(function (v) { return v.ref; }).filter(Boolean);
       var sizes = variants.map(function (v) { return v.size; }).filter(Boolean);
       var feat = norm(first("featured"));
+      var extra = { moq: first("moq"), cartonQty: first("cartonQty") };
       return {
         name: name, ref: refs[0] || "", family: m.family >= 0 && first("family") ? guessFamily(first("family")) : guessFamily(/onyx/i.test(name + " " + first("wsCat") + " " + first("finish")) ? "onyx" : "", first("wsSub"), first("retailSubsub"), first("retailSub"), first("wsCat"), name),
         finish: first("finish") || guessFinish(name, first("wsCat")), sizes: sizes.join(" · "), description: first("description"), longDescription: first("longDescription"),
         retailCat: first("retailCat"), retailSub: first("retailSub"), retailSubsub: first("retailSubsub"), wsCat: first("wsCat"), wsSub: first("wsSub"), status: first("status"),
         variants: variants.length > 1 || (variants[0] && (variants[0].size || variants[0].weight || variants[0].l)) ? variants : [],
         _imgs: variants.map(function (v) { return v._img; }).filter(Boolean), _refs: refs,
-        bg: "white", featured: /^(1|oui|yes|x|true|vrai)$/.test(feat) ? 1 : 0
+        bg: "white", featured: /^(1|oui|yes|x|true|vrai)$/.test(feat) ? 1 : 0, moq: extra.moq, cartonQty: extra.cartonQty
       };
     }).filter(Boolean);
   }
@@ -615,12 +664,15 @@
   /* --- 5. import: upload photos (deduplicated), then merge into the catalogue --- */
   function uploadEmbedded(emb, name) {
     var file = new File([emb.blob], name + "." + (emb.blob.type.split("/")[1] || "png"), { type: emb.blob.type });
-    return window.AAM_IMG.prepare(file).then(function (d) { return api("POST", "/api/upload", { dataUrl: d, name: name }); }).then(function (r) { return r.path; });
+    return window.AAM_IMG.prepare(file).then(function (d) { return sendPhoto(d, name); });
+  }
+  function sendPhoto(d, name) {   // same clean-up as in the product form
+    return window.AAM_IMG.cut(d).catch(function () { return null; }).then(function (c) { return api("POST", "/api/upload", { dataUrl: c || d, name: name.slice(0, 110) + (c ? " cut" : "") }); }).then(function (r) { return r.path; });
   }
   function uploadLink(url, name) {
     return api("POST", "/api/fetch-image", { url: url }).then(function (r) { return fetch(r.dataUrl); }).then(function (res) { return res.blob(); })
       .then(function (b) { return window.AAM_IMG.prepare(new File([b], name, { type: b.type })); })
-      .then(function (d) { return api("POST", "/api/upload", { dataUrl: d, name: name }); }).then(function (r) { return r.path; });
+      .then(function (d) { return sendPhoto(d, name); });
   }
   $("#do-import").addEventListener("click", function () {
     var list = mapped(); if (!list.length) return;
@@ -660,10 +712,19 @@
         });
         if (hit) {
           Object.keys(n).forEach(function (k) {
-            if (k === "featured" || k === "bg") return;
+            if (k === "featured" || k === "bg" || (k === "ref" && hit.ref)) return;
             var val = n[k]; if (val === "" || val == null || (Array.isArray(val) && !val.length)) return;
+            if (k === "variants" && hit.variants && hit.variants.length) {   // update the sizes in place: order, photos and sizes missing from the file are kept
+              var key = function (v) { return norm(v.ref || v.size); }, left = val.slice();
+              val = hit.variants.map(function (old) {
+                var i = left.findIndex(function (v) { return key(v) === key(old); }); if (i < 0) return old;
+                var fresh = left.splice(i, 1)[0], out = Object.assign({}, old);
+                Object.keys(fresh).forEach(function (f) { if (fresh[f] !== "" && fresh[f] != null) out[f] = fresh[f]; }); return out;
+              }).concat(left);
+            }
             hit[k] = val;
           });
+          if (hit.variants && hit.variants.length) hit.sizes = sizeNames(hit.variants) || hit.sizes;
           if (n.featured && !hit.featured) hit.featured = nextFeatured();
           n._hit = true; updated++;
         } else { if (n.featured) n.featured = nextFeatured(); }

@@ -8,9 +8,9 @@
   "companies": "50+",
   "team": "100+",
   "warehouses": "4",
-  "topbar": "Trade only · Private label · Worldwide shipping from Agadir",
+  "topbar": "Worldwide shipping from Agadir · Single pieces & trade orders",
   "theme": "light",
-  "font": "manrope",
+  "font": "geologica",
   "accent": "",
   "radius": 6,
   "showTopbar": true,
@@ -18,5 +18,6 @@
   "imgQuality": 82,
   "imgWebp": true,
   "maintenance": false,
-  "siteUrl": "https://atlas-art-site.vercel.app"
+  "siteUrl": "https://atlas-art-site.vercel.app",
+  "reassure": "Hand-carved in Agadir, Morocco; Each piece is unique"
 }

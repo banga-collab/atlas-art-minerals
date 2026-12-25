@@ -1,3 +1,20 @@
+# Atlas Art Minerals: design (current, December 2026)
+
+> This section is the site as it is now. Everything under "History" describes earlier versions.
+
+- **Idea:** stone that holds light. Pieces are cut out of their studio photo and stand on a coloured plate, one colour per family. Candle holders can be lit: the plate goes dark and the stone turns amber. The lit look is a CSS effect on the real photo, not a second photo.
+- **Type:** Geologica, one family; the `SHRP` axis at 100 for large headings, 0 for text. No small uppercase labels.
+- **Colours** (tokens at the top of `assets/css/gallery.css`): paper background, dark brown "dusk", plates `--p-light` clay, `--p-bowls` green, `--p-lamps` blue, `--p-objects` ochre, `--p-onyx` olive. White text on a plate must keep 4.5:1. The admin copies these colours in `admin/cms.js` (`FAM_COL`) and `admin/admin.css`: change them together. A colour chosen in the admin overrides the token.
+- **Cut-outs:** file name contains `-cut`; `assets/js/cutout.js` makes them, in the admin, on upload. Any other photo fills its frame as a scene.
+- **True scale:** `toScale` in `site.js` draws the sizes of a piece from their height in cm, with a mark every 5 cm. Wrong dimensions give a wrong drawing.
+- **Motion:** three candles light on the home photo; lit plates flicker slightly. Everything stops with `prefers-reduced-motion`.
+- **Files:** `gallery.css` (only stylesheet), `site.js` (cards, collection, product, basket), `extras.js`, `journal-page.js`, `catalogue.js`, `i18n-runtime.js`. Raise `?v=` on every page after changing one.
+- **Editor hooks:** keep `data-edit` (unique per page), `data-section`, `data-menu`, `data-site`, `data-wa`, `data-tel`, `data-mail`.
+
+---
+
+# History
+
 # Atlas Art Minerals — Design System
 
 > **CURRENT DIRECTION (2026-11-21, client's choice): "Design Gallery". This block overrides everything below it, including the Lithic Light notes.**

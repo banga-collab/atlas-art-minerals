@@ -18,6 +18,8 @@
   function loadJournal() { return api("GET", "/api/journal").then(function (j) { journal = j; return j; }); }
   function saveJournal(msg) { return api("PUT", "/api/journal", journal).then(function (j) { journal = { posts: j.posts, authors: j.authors, categories: j.categories }; if (msg) toast(msg); return j; }).catch(function (e) { toast(e.message, true); throw e; }); }
 
+  var cutLib = null;
+  function loadCut() { return cutLib || (cutLib = new Promise(function (ok, ko) { var s = document.createElement("script"); s.src = "../assets/js/cutout.js"; s.onload = ok; s.onerror = function () { cutLib = null; ko(new Error("Détourage indisponible.")); }; document.head.appendChild(s); })); }
   /* ================= Image engine (client-side resize + WebP) ================= */
   window.AAM_IMG = {
     prepare: function (file) {
@@ -42,6 +44,21 @@
         img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("Image illisible.")); };
         img.src = url;
       });
+    },
+    /* removes a plain studio background; resolves null when the photo is a scene (keep it as it is) */
+    cut: function (url) {
+      return loadCut().then(function () { return new Promise(function (resolve, reject) {
+        var img = new Image();
+        img.onload = function () {
+          var scale = Math.min(1, 1000 / Math.max(img.naturalWidth, img.naturalHeight)), w = Math.round(img.naturalWidth * scale), h = Math.round(img.naturalHeight * scale);
+          var c = document.createElement("canvas"); c.width = w; c.height = h; var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h);
+          var r = window.AAM_CUTOUT(x.getImageData(0, 0, w, h).data, w, h); if (!r) return resolve(null);
+          var o = document.createElement("canvas"); o.width = r.width; o.height = r.height; o.getContext("2d").putImageData(new ImageData(r.data, r.width, r.height), 0, 0);
+          var out = o.toDataURL("image/webp", .86); resolve(out.indexOf("data:image/webp") === 0 ? out : o.toDataURL("image/png"));
+        };
+        img.onerror = function () { reject(new Error("Image illisible.")); };
+        img.src = url;
+      }); });
     },
     reencode: function (path) {
       return new Promise(function (resolve, reject) {
@@ -213,15 +230,17 @@
       (withText ? "<input class='r-text' value='" + esc(item.blurb || item.description || "") + "' placeholder='Description courte' maxlength='300' aria-label='Description'>" : "") +
       "<input type='hidden' class='r-id' value='" + esc(item.id || "") + "'><button type='button' class='x' data-rm aria-label='Supprimer'>×</button></li>";
   }
+  var FAM_COL = { light: "#734e3b", bowls: "#345f4f", lamps: "#344f6d", objects: "#876438", onyx: "#60674d" };
   function renderCats() {
     $("#jc-list").innerHTML = journal.categories.map(function (c) { return rowEdit(c, true, "Nom de la catégorie"); }).join("") || "";
     var fams = A().families();
     $("#pf-list").innerHTML = fams.map(function (f) {
       var n = A().products().filter(function (p) { return p.family === f.id; }).length;
-      return rowEdit(f, true, "Nom de la famille").replace("</li>", "<small class='muted cnt'>" + n + " produit(s)</small></li>");
+      var col = f.color || FAM_COL[f.id] || "#5f524c";
+      return rowEdit(f, true, "Nom de la famille").replace("<button", "<input type='color' class='r-col' value='" + esc(col) + "' data-def='" + esc(FAM_COL[f.id] || "#5f524c") + "' title='Couleur de fond derrière les pièces' aria-label='Couleur de fond'>" + (f.id === "light" ? "" : "<label class='check small'><input type='checkbox' class='r-glow'" + (f.glow ? " checked" : "") + "> S'allume</label>") + "<button").replace("</li>", "<small class='muted cnt'>" + n + " produit(s)</small></li>");
     }).join("");
   }
-  function readRows(ul, textKey) { return $$("li", ul).map(function (li) { var o = { id: $(".r-id", li).value, name: $(".r-name", li).value.trim() }; o[textKey] = ($(".r-text", li) || { value: "" }).value.trim(); return o; }).filter(function (o) { return o.name; }); }
+  function readRows(ul, textKey) { return $$("li", ul).map(function (li) { var o = { id: $(".r-id", li).value, name: $(".r-name", li).value.trim() }; o[textKey] = ($(".r-text", li) || { value: "" }).value.trim(); var c = $(".r-col", li), gl = $(".r-glow", li); if (c) o.color = c.value === c.getAttribute("data-def") ? "" : c.value; if (gl) o.glow = gl.checked; return o; }).filter(function (o) { return o.name; }); }
   $("#jc-add").addEventListener("click", function () { $("#jc-list").insertAdjacentHTML("beforeend", rowEdit({}, true, "Nom de la catégorie")); $("#jc-list li:last-child .r-name").focus(); });
   $("#pf-add").addEventListener("click", function () { $("#pf-list").insertAdjacentHTML("beforeend", rowEdit({}, true, "Nom de la famille")); $("#pf-list li:last-child .r-name").focus(); });
   ["#jc-list", "#pf-list"].forEach(function (s) { $(s).addEventListener("click", function (e) { var b = e.target.closest("[data-rm]"); if (b) b.closest("li").remove(); }); });
@@ -232,10 +251,10 @@
 
   /* ================= Templates ================= */
   var TPL = [
-    { id: "light", name: "Galerie claire", desc: "Blanc cassé, gris doux, accent or. Le style actuel.", sw: ["#f8f7f5", "#ecebe8", "#1a1918", "#b08d4a"] },
-    { id: "night", name: "Galerie nuit", desc: "Fond sombre chaud, la sélénite ressort comme éclairée.", sw: ["#1b1816", "#2a2622", "#f2ede6", "#c9a35c"] },
-    { id: "sand", name: "Sable de l'Atlas", desc: "Tons sable et terre, plus chaleureux et marocain.", sw: ["#f4ebdf", "#e8dac7", "#3a2a22", "#b5532a"] },
-    { id: "stone", name: "Pierre grise", desc: "Gris minéral neutre, très sobre et contemporain.", sw: ["#f2f3f3", "#e3e5e6", "#22272a", "#4f6f86"] }
+    { id: "light", name: "Galerie claire", desc: "Fond clair, pièces sur leurs couleurs. Le style actuel.", sw: ["#fafaf8", "#734e3b", "#2e1f1a", "#345f4f"] },
+    { id: "night", name: "Galerie nuit", desc: "Fond sombre chaud, la sélénite ressort comme éclairée.", sw: ["#1d1310", "#734e3b", "#f2ede6", "#fbb863"] },
+    { id: "sand", name: "Sable de l'Atlas", desc: "Tons sable et terre, plus chaleureux et marocain.", sw: ["#f6eee1", "#734e3b", "#2e1f1a", "#345f4f"] },
+    { id: "stone", name: "Pierre grise", desc: "Gris minéral neutre, très sobre et contemporain.", sw: ["#f1f4f5", "#344f6d", "#1b2226", "#5f524c"] }
   ];
   function renderTemplates() {
     var cur = site.theme || "light";
@@ -252,18 +271,18 @@
 
   /* ================= Customization ================= */
   var DEFAULT_ACCENT = "#9f7c3b";
-  var FONT_CSS = { manrope: "Manrope", figtree: "Figtree", instrument: "Instrument Sans", dmsans: "DM Sans", bricolage: "Bricolage Grotesque" };
+  var FONT_CSS = { geologica: "Geologica", manrope: "Manrope", figtree: "Figtree", instrument: "Instrument Sans", dmsans: "DM Sans", bricolage: "Bricolage Grotesque" };
   function paintPreview() {
     var p = $("#cust-prev"), acc = $("#c-accent").value, r = $("#c-radius").value;
     p.style.setProperty("--pa", acc); p.style.setProperty("--pr", r + "px"); p.style.fontFamily = '"' + FONT_CSS[$("#c-font").value] + '", system-ui, sans-serif';
     $(".cp-top", p).hidden = !$("#c-topbar").checked; $("#c-radius-v").textContent = r + " px"; $("#c-accent-hex").value = acc;
-    var f = $("#c-font").value; if (f !== "manrope" && !document.getElementById("gf-" + f)) {
+    var f = $("#c-font").value; if (f !== "geologica" && !document.getElementById("gf-" + f)) {
       var l = document.createElement("link"); l.id = "gf-" + f; l.rel = "stylesheet";
       l.href = "https://fonts.googleapis.com/css2?family=" + FONT_CSS[f].replace(/ /g, "+") + ":wght@400;600;700&display=swap"; document.head.appendChild(l);
     }
   }
   function showCustomize() {
-    $("#c-accent").value = site.accent || DEFAULT_ACCENT; $("#c-font").value = site.font || "manrope";
+    $("#c-accent").value = site.accent || DEFAULT_ACCENT; $("#c-font").value = site.font || "geologica";
     $("#c-radius").value = site.radius != null && site.radius !== "" ? site.radius : 6; $("#c-topbar").checked = site.showTopbar !== false; paintPreview();
   }
   ["#c-accent", "#c-font", "#c-radius", "#c-topbar"].forEach(function (s) { $(s).addEventListener("input", paintPreview); $(s).addEventListener("change", paintPreview); });

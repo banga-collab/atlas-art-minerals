@@ -8,7 +8,7 @@
 const fs = require("fs"), path = require("path");
 const ROOT = __dirname, OUT = path.join(ROOT, "deploy");
 const PORT = Number(process.env.PORT) || 4321, LOCAL = "http://localhost:" + PORT;
-const PAGES = ["index.html", "collection.html", "workshop.html", "trade.html", "quote.html", "journal.html", "article.html", "legal.html", "privacy.html", "product.html", "404.html"];
+const PAGES = ["index.html", "collection.html", "workshop.html", "trade.html", "quote.html", "journal.html", "article.html", "legal.html", "privacy.html", "product.html", "catalogue.html", "404.html"];
 const SKIP_ASSETS = /^assets[\\/]brand[\\/](_old|concepts|concepts2|icon-variants|icons-v2|icons-v3|palettes)([\\/]|$)/;
 const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data", f), "utf8")); } catch (e) { return d; } };
 

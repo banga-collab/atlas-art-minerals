@@ -21,18 +21,20 @@ Connexion : identifiant `admin`, mot de passe initial dans le fichier `data/PREM
 
 **Gestion du contenu**
 - **Articles** : le Journal du site (page `journal.html`). Titre, résumé, contenu mis en forme (titres, gras, listes, citations, liens, images), image de couverture, catégorie, auteur, date, statut Brouillon / Publié, titre et description Google.
-- **Pages** : l'éditeur visuel. Cliquez sur un texte pour l'écrire, sur une image pour la remplacer, sur un bouton pour changer son lien. « Masquer cette section », gestion du diaporama, titre Google de chaque page. Le menu et le pied de page se modifient sur toutes les pages à la fois.
-- **Produits** : ajouter, modifier ou supprimer une pièce (photo, famille, matière, référence, tailles, description, vedette).
-- **Pages produit** : chaque produit a sa propre page (`product.html?p=…`) : photos, choix de la taille, ajout à la liste de devis, tableau des tailles et de l'emballage, description longue, question WhatsApp, pièces de la même famille. Bouton « Voir ↗ » dans la liste des produits. Titre Google, image de partage et fiche produit Google sont générés automatiquement, et chaque produit est dans `sitemap.xml`. Les textes communs à toutes les fiches se modifient dans **Pages › Fiche produit (modèle commun)**.
+- **Pages** : l'éditeur visuel. Cliquez sur un texte pour l'écrire, sur une image pour la remplacer, sur un bouton pour changer son lien. « Masquer cette section », titre Google de chaque page. Le menu et le pied de page se modifient sur toutes les pages à la fois.
+- **Produits** : ajouter, modifier ou supprimer une pièce (photo, famille, matière, référence, description, vedette).
+  - **Photos** : une photo prise sur un fond clair et uni est détourée automatiquement et posée sur la couleur de sa famille. Le bouton ✂ sous chaque photo enlève ou remet le fond ; une photo de mise en scène reste telle quelle.
+  - **Tailles** : tableau modifiable (taille, référence, dimensions en cm, poids en grammes, prix, photo). Le site s'en sert pour dessiner les pièces à la même échelle : une dimension fausse se voit tout de suite.
+- **Pages produit** : chaque produit a sa propre page (`product.html?p=…`) : photos, choix de la taille, ajout au panier, tableau des tailles et de l'emballage, description longue, question WhatsApp, pièces de la même famille. Bouton « Voir ↗ » dans la liste des produits. Titre Google, image de partage et fiche produit Google sont générés automatiquement, et chaque produit est dans `sitemap.xml`. Les textes communs à toutes les fiches se modifient dans **Pages › Fiche produit (modèle commun)**.
 - **Import Excel** : importez votre catalogue .xlsx tel quel, photos comprises.
   - En-têtes sur deux lignes (*Product (cm)* › *Length*…) et cellules fusionnées reconnus ; chaque colonne est proposée automatiquement et peut être corrigée.
   - Les lignes qui partagent le même **Nº** (ou le même nom) forment **un produit avec plusieurs tailles** : référence, poids, dimensions, emballage, poids emballé et volume par taille.
   - Catégories Retail / Wholesale, statut, description courte et longue sont gardés. La famille du site est déduite des catégories.
   - **Photos** : les images collées dans Excel (flottantes ou « dans la cellule ») sont extraites et optimisées ; sinon les liens des colonnes *Webp* / *Jpeg* sont téléchargés (Google Drive / Dropbox : partage « tous les utilisateurs disposant du lien »). Les photos non récupérées sont listées à la fin.
   - Réimporter le même fichier met à jour les produits (par référence ou par nom) sans créer de doublons.
-  - Sur le site, la fiche rapide montre le tableau des tailles, l'emballage et la description longue.
+  - Sur le site, la page produit montre le tableau des tailles, l'emballage et la description longue.
 - **Auteurs** : nom, rôle, photo et biographie (signature des articles).
-- **Catégories** : catégories du journal et familles de produits (filtres de la Collection).
+- **Catégories** : catégories du journal et familles de produits (filtres de la Collection), avec la couleur de fond de chaque famille et l'option « S'allume » (bouton « Light the candles »).
 - **Menus** : liens du menu principal et du pied de page (ajouter, retirer, réordonner), avec un libellé par langue.
 - **Traductions** : activer le français, l'arabe (de droite à gauche) et l'espagnol, choisir la langue par défaut, traduire chaque texte page par page. Export / import CSV pour un traducteur. Les visiteurs changent de langue avec le sélecteur en haut du site.
 

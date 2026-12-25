@@ -138,7 +138,8 @@ function failed(ip) { const a = attempts.get(ip) || { n: 0, until: 0 }; if (a.un
 const CATALOG_FILE = path.join(DATA, "catalog.json");
 const SITE_FILE = path.join(DATA, "site.json");
 const FAMILY_IDS = ["light", "lamps", "bowls", "objects", "onyx"];
-const SITE_KEYS = ["phone", "whatsapp", "email", "address", "founded", "customers", "companies", "team", "warehouses", "topbar"];
+const SITE_KEYS = ["phone", "whatsapp", "email", "address", "founded", "customers", "companies", "team", "warehouses", "topbar", "currency", "leadTime", "incoterms", "samples", "reassure", "clients", "legalName", "rc", "ice", "shippingNote"];
+const SITE_LONG = ["address", "topbar", "reassure", "clients", "shippingNote", "incoterms"];
 
 function cleanStr(v, max) { return String(v == null ? "" : v).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max || 300); }
 function slug(s) { return cleanStr(s, 120).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "piece"; }
@@ -150,11 +151,12 @@ function cleanImg(v) {
   return "";
 }
 function num(v) { const n = parseFloat(String(v == null ? "" : v).replace(",", ".").replace(/[^0-9.\-]/g, "")); return isFinite(n) && n >= 0 && n < 1e7 ? Math.round(n * 10000) / 10000 : ""; }
-const VAR_NUM = ["weight", "l", "w", "h", "pl", "pw", "ph", "packWeight", "volume"];
+const VAR_NUM = ["weight", "l", "w", "h", "pl", "pw", "ph", "packWeight", "volume", "price"];
 /* Optional detail fields (Excel import): categories, long text, status, size variants, gallery */
 function productExtras(p) {
   const o = {};
-  ["retailCat", "retailSub", "retailSubsub", "wsCat", "wsSub", "status"].forEach(k => { const v = cleanStr(p[k], 80); if (v) o[k] = v; });
+  ["retailCat", "retailSub", "retailSubsub", "wsCat", "wsSub", "status", "moq", "cartonQty", "leadTime", "set"].forEach(k => { const v = cleanStr(p[k], 80); if (v) o[k] = v; });
+  const pr = num(p.price); if (pr !== "" && pr > 0) o.price = pr;
   const long = String(p.longDescription == null ? "" : p.longDescription).replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000b-\u001f]/g, " ").replace(/\n{3,}/g, "\n\n").trim().slice(0, 6000); if (long) o.longDescription = long;
   if (Array.isArray(p.variants)) {
     const vs = p.variants.slice(0, 40).map(v => {
@@ -274,11 +276,15 @@ function smtpSend(cfg, msg) {
 function mailReady() { const m = loadMail(); return !!(m.host && m.to && (m.from || m.user)); }
 function notifyLead(lead) {
   const m = loadMail(); if (!mailReady() || m.notifyLeads === false) return;
-  const lines = ["Nouvelle demande de devis sur le site Atlas Art Minerals", "",
+  const cur = lead.currency || "";
+  const lines = [lead.kind === "retail" ? "Nouvelle COMMANDE (particulier) sur le site Atlas Art Minerals" : "Nouvelle demande de devis PRO sur le site Atlas Art Minerals", "",
     "Nom : " + lead.name, "Société : " + lead.company, "Pays : " + lead.country, "Email : " + lead.email].concat(lead.phone ? ["Téléphone / WhatsApp : " + lead.phone] : []).concat(lead.type ? ["Type : " + lead.type] : [])
-    .concat(["", lead.items.length ? "Pièces demandées :" : "Demande générale."]).concat(lead.items.map((i, k) => (k + 1) + ". " + i.name + " (" + i.finish + ")" + (i.size || i.ref ? " — " + [i.size ? "taille " + i.size : "", i.ref ? "réf. " + i.ref : ""].filter(Boolean).join(", ") : "") + " × " + i.qty + (i.note ? " — " + i.note : "")))
+    .concat(["", lead.items.length ? "Pièces demandées :" : "Demande générale."]).concat(lead.items.map((i, k) => (k + 1) + ". " + i.name + " (" + i.finish + ")" + (i.size || i.ref ? " — " + [i.size ? "taille " + i.size : "", i.ref ? "réf. " + i.ref : ""].filter(Boolean).join(", ") : "") + " × " + i.qty + (i.price ? " · " + i.price + " " + cur + " = " + i.lineTotal + " " + cur : "") + (i.note ? " — " + i.note : "")))
+    .concat(lead.total ? ["", "Total : " + lead.total + " " + cur + (lead.partialPrices ? " (certaines pièces sans prix)" : "") + " — livraison à confirmer"] : [])
+    .concat(lead.kind === "retail" && (lead.address || lead.city) ? ["", "Adresse de livraison : " + [lead.address, lead.zip, lead.city, lead.country].filter(Boolean).join(", ")] : [])
+    .concat(lead.samples ? ["Souhaite des échantillons."] : []).concat(lead.videoCall ? ["Souhaite une visite vidéo de l'atelier."] : [])
     .concat(lead.message ? ["", "Message :", lead.message] : []).concat(["", "Voir et suivre la demande : /admin/#/leads"]);
-  smtpSend(m, { to: String(m.to).split(/[,;\s]+/).filter(Boolean).slice(0, 5), subject: "Demande de devis — " + lead.company + " (" + lead.country + ")", text: lines.join("\n"), replyTo: lead.email })
+  smtpSend(m, { to: String(m.to).split(/[,;\s]+/).filter(Boolean).slice(0, 5), subject: (lead.kind === "retail" ? "Commande — " + lead.name : "Demande de devis — " + (lead.company || lead.name)) + " (" + lead.country + ")", text: lines.join("\n"), replyTo: lead.email })
     .then(() => logMailOk(), e => logMailErr(e));
 }
 let mailLast = { ok: null, t: 0, error: "" };
@@ -299,7 +305,7 @@ function writePublicFiles() {
     const o = { id: p.id, name: p.name, family: p.family, finish: p.finish, bg: p.bg };
     if (p.img) o.img = p.img; if (p.ref) o.ref = p.ref; if (p.sizes) o.sizes = p.sizes;
     if (p.description) o.description = p.description; if (p.featured) o.featured = p.featured;
-    ["longDescription", "variants", "images", "retailCat", "retailSub", "retailSubsub", "wsCat", "wsSub"].forEach(k => { if (p[k]) o[k] = p[k]; });
+    ["longDescription", "variants", "images", "retailCat", "retailSub", "retailSubsub", "wsCat", "wsSub", "price", "moq", "cartonQty", "leadTime", "set"].forEach(k => { if (p[k]) o[k] = p[k]; });
     return o;
   });
   const js = "/* Généré par /admin — ne pas modifier à la main (voir data/catalog.json). */\n" +
@@ -309,7 +315,7 @@ function writePublicFiles() {
   const contact = { phone: site.phone, phoneHref: "tel:" + String(site.phone || "").replace(/[^\d+]/g, ""), whatsapp: String(site.whatsapp || "").replace(/\D/g, ""), email: site.email, address: site.address };
   fs.writeFileSync(path.join(ROOT, "assets", "js", "settings.js"),
     "/* Généré par /admin — ne pas modifier à la main (voir data/site.json). */\n" +
-    "window.AAM_SITE = " + JSON.stringify(site, null, 1) + ";\nwindow.AAM_CONTACT = " + JSON.stringify(contact, null, 1) + ";\n");
+    "window.AAM_SITE = " + JSON.stringify(site, null, 1) + ";\nwindow.AAM_CONTACT = " + JSON.stringify(contact, null, 1) + ";\nwindow.AAM_JOURNAL_COUNT = " + loadJournal().posts.filter(p => p.status === "published").length + ";\n");
 }
 
 /* ---------- HTTP helpers ---------- */
@@ -381,7 +387,7 @@ async function api(req, res, url) {
   if (url.pathname === "/api/site" && req.method === "GET") return send(res, 200, loadSite());
   if (url.pathname === "/api/site" && req.method === "PUT") {
     const b = await readBody(req, 50_000); const site = loadSite();
-    SITE_KEYS.forEach(k => { if (k in b) site[k] = cleanStr(b[k], k === "address" || k === "topbar" ? 200 : 80); });
+    SITE_KEYS.forEach(k => { if (k in b) site[k] = cleanStr(b[k], SITE_LONG.includes(k) ? 500 : 80); });
     if ("logo" in b) site.logo = cleanImg(b.logo);
     if ("imgMax" in b) site.imgMax = Math.max(400, Math.min(4000, parseInt(b.imgMax, 10) || 1800));
     if ("imgQuality" in b) site.imgQuality = Math.max(50, Math.min(95, parseInt(b.imgQuality, 10) || 82));
@@ -445,11 +451,11 @@ const PAGES = [
   { file: "workshop.html", label: "Atelier" }, { file: "trade.html", label: "Trade & private label" },
   { file: "quote.html", label: "Devis / contact" }, { file: "journal.html", label: "Journal (liste)" },
   { file: "article.html", label: "Journal (article)" }, { file: "legal.html", label: "Mentions légales" },
-  { file: "privacy.html", label: "Confidentialité" }, { file: "product.html", label: "Fiche produit (modèle commun)" }, { file: "404.html", label: "Page 404" }
+  { file: "privacy.html", label: "Confidentialité" }, { file: "product.html", label: "Fiche produit (modèle commun)" }, { file: "catalogue.html", label: "Catalogue imprimable" }, { file: "404.html", label: "Page 404" }
 ];
 const BACKUPS = path.join(DATA, "backups");
 fs.mkdirSync(BACKUPS, { recursive: true });
-const KEY_RE = /^(g|home|coll|work|trade|quote|jour|art|legal|priv|nf|prod)-[tis]\d{1,4}$/;
+const KEY_RE = /^(g|home|coll|work|trade|quote|jour|art|legal|priv|nf|prod|cat)-[tis]\d{1,4}$/;
 const escAttr = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const escText = s => String(s).replace(/&(?![a-z]+;|#\d+;|#x[0-9a-f]+;)/gi, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -457,7 +463,7 @@ function safeHref(h) {
   h = String(h || "").trim();
   if (!h || h.length > 500) return null;
   if (/^(https?:\/\/|mailto:|tel:|#)/i.test(h)) return h.replace(/["<>\s]/g, "");
-  if (/^[a-z0-9_\-\/.]+\.html(#[a-z0-9_\-]*)?$/i.test(h) && !h.includes("..")) return h;
+  if (/^[a-z0-9_\-\/.]+\.html(\?[a-z0-9_\-=&]*)?(#[a-z0-9_\-]*)?$/i.test(h) && !h.includes("..")) return h;
   return null;
 }
 const INLINE_OK = { br: [], em: [], strong: [], b: [], i: [], span: ["class", "data-site", "data-total", "data-family-n"], a: ["href", "target", "rel", "data-wa", "data-tel", "data-mail", "class"] };
@@ -601,7 +607,7 @@ function writeJournalPublic() {
 /* ---------- Appearance ---------- */
 const THEMES = ["light", "night", "sand", "stone"];
 const FONTS = {
-  manrope: { css: '"Manrope"', g: null }, figtree: { css: '"Figtree"', g: "Figtree:wght@400;500;600;700" },
+  geologica: { css: '"Geologica"', g: null }, manrope: { css: '"Manrope"', g: "Manrope:wght@400;500;600;700" }, figtree: { css: '"Figtree"', g: "Figtree:wght@400;500;600;700" },
   instrument: { css: '"Instrument Sans"', g: "Instrument+Sans:wght@400;500;600;700" }, dmsans: { css: '"DM Sans"', g: "DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700" },
   bricolage: { css: '"Bricolage Grotesque"', g: "Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700" }
 };
@@ -616,7 +622,7 @@ function hexToOklch(hex) {
 }
 function writeAppearance() {
   const s = loadSite(), lines = ["/* Généré par /admin › Apparence — ne pas modifier à la main. */"];
-  const f = FONTS[s.font] || FONTS.manrope;
+  const f = FONTS[s.font] || FONTS.geologica;
   if (f.g) lines.unshift('@import url("https://fonts.googleapis.com/css2?family=' + f.g + '&display=swap");');
   const vars = [];
   const o = hexToOklch(s.accent);
@@ -695,12 +701,16 @@ async function apiCms(req, res, url) {
   if (P === "/api/journal" && M === "GET") return send(res, 200, loadJournal());
   if (P === "/api/journal" && M === "PUT") {
     const b = await readBody(req, MAX_JSON * 4); const j = cleanJournal(b || {});
-    writeJSON(JOURNAL_FILE, j); writeJournalPublic(); return send(res, 200, Object.assign({ ok: true }, j));
+    writeJSON(JOURNAL_FILE, j); writeJournalPublic(); writePublicFiles(); return send(res, 200, Object.assign({ ok: true }, j));
   }
   /* Product families */
   if (P === "/api/families" && M === "PUT") {
     const b = await readBody(req, 100_000); const cat = loadCatalog(), seen = new Set(), fams = [];
-    (Array.isArray(b.families) ? b.families : []).slice(0, 50).forEach(f => { const name = cleanStr(f && f.name, 60); if (name) fams.push({ id: uniqueId(f.id || name, seen), name, blurb: cleanStr(f.blurb, 300) }); });
+    (Array.isArray(b.families) ? b.families : []).slice(0, 50).forEach(f => { const name = cleanStr(f && f.name, 60); if (!name) return;
+      const id = uniqueId(f.id || name, seen), old = cat.families.find(x => x.id === id) || {}, o = { id, name, blurb: cleanStr(f.blurb, 300) };
+      const color = "color" in f ? f.color : old.color; if (/^#[0-9a-f]{6}$/i.test(color || "")) o.color = color.toLowerCase();
+      if ("glow" in f ? f.glow : old.glow) o.glow = true;
+      fams.push(o); });
     if (!fams.length) return send(res, 400, { error: "Il faut au moins une famille." });
     const ids = fams.map(f => f.id), orphan = cat.products.filter(p => !ids.includes(p.family));
     if (orphan.length) return send(res, 400, { error: orphan.length + " produit(s) utilisent une famille supprimée. Déplacez-les d'abord." });
@@ -711,7 +721,7 @@ async function apiCms(req, res, url) {
   if (P === "/api/appearance" && M === "PUT") {
     const b = await readBody(req, 20_000), s = loadSite();
     if ("theme" in b) s.theme = THEMES.includes(b.theme) ? b.theme : "light";
-    if ("font" in b) s.font = FONTS[b.font] ? b.font : "manrope";
+    if ("font" in b) s.font = FONTS[b.font] ? b.font : "geologica";
     if ("accent" in b) s.accent = /^#[0-9a-f]{6}$/i.test(b.accent) ? b.accent.toLowerCase() : "";
     if ("radius" in b) s.radius = Math.max(0, Math.min(24, parseInt(b.radius, 10) || 0));
     if ("showTopbar" in b) s.showTopbar = !!b.showTopbar;
@@ -879,7 +889,7 @@ function loadMenu() {
   return readJSON(MENU_FILE, {
     header: [["Collection", "collection.html", "Collection", "المجموعة", "Colección"], ["Workshop", "workshop.html", "Atelier", "الورشة", "Taller"], ["Trade & private label", "trade.html", "Trade & marque privée", "التجارة والعلامة الخاصة", "Comercio y marca propia"], ["Journal", "journal.html", "Journal", "المجلة", "Diario"], ["Contact", "quote.html#contact", "Contact", "اتصل بنا", "Contacto"]]
       .map(([en, href, fr, ar, es]) => ({ href, label: { en, fr, ar, es } })),
-    footer: [["The workshop", "workshop.html", "L'atelier", "الورشة", "El taller"], ["Trade & private label", "trade.html", "Trade & marque privée", "التجارة والعلامة الخاصة", "Comercio y marca propia"], ["Journal", "journal.html", "Journal", "المجلة", "Diario"], ["Questions", "trade.html#faq", "Questions", "أسئلة", "Preguntas"], ["Quote list", "quote.html", "Liste de devis", "قائمة الأسعار", "Lista de presupuesto"]]
+    footer: [["The workshop", "workshop.html", "L'atelier", "الورشة", "El taller"], ["Trade & private label", "trade.html", "Trade & marque privée", "التجارة والعلامة الخاصة", "Comercio y marca propia"], ["Journal", "journal.html", "Journal", "المجلة", "Diario"], ["Questions", "trade.html#faq", "Questions", "أسئلة", "Preguntas"], ["Basket", "quote.html", "Panier", "السلة", "Cesta"]]
       .map(([en, href, fr, ar, es]) => ({ href, label: { en, fr, ar, es } }))
   });
 }
@@ -970,20 +980,26 @@ async function apiPublic(req, res, url, ip) {
     const b = await readBody(req, 60_000);
     if (b.website) return send(res, 200, { ok: true });                       // honeypot: silently drop bots
     const email = cleanStr(b.email, 200);
-    if (!cleanStr(b.name, 100) || !EMAIL_RE.test(email)) return send(res, 400, { error: "Name and a valid email are required." });
+    if (!cleanStr(b.name, 100) || (email ? !EMAIL_RE.test(email) : !cleanStr(b.phone, 40))) return send(res, 400, { error: "Name and an email or phone number are required." });
     const names = {}; loadCatalog().products.forEach(p => names[p.id] = p);
     const items = (Array.isArray(b.items) ? b.items : []).slice(0, 300).map(it => {
       const p = names[it && it.id]; if (!p) return null;
       const vk = cleanStr(it.v, 60), x = vk && (p.variants || []).find(v => (v.ref || v.size) === vk);
       const o = { id: p.id, name: p.name, finish: p.finish, qty: Math.max(0, Math.min(999999, parseInt(it.qty, 10) || 0)), note: cleanStr(it.note, 140) };
       if (x) { if (x.size) o.size = x.size; if (x.ref) o.ref = x.ref; }
+      const unit = x && x.price ? x.price : p.price; if (unit) { o.price = unit; o.lineTotal = Math.round(unit * o.qty * 100) / 100; }
       return o;
     }).filter(Boolean);
     const lead = { id: "L" + Date.now().toString(36) + crypto.randomBytes(2).toString("hex"), date: Date.now(), status: "new", name: cleanStr(b.name, 100), company: cleanStr(b.company, 120), country: cleanStr(b.country, 80), email, phone: cleanStr(b.phone, 40), type: cleanStr(b.type, 60), message: cleanStr(b.message, 3000), via: b.via === "whatsapp" ? "whatsapp" : "email", lang: cleanStr(b.lang, 5), items, notes: [] };
+    lead.kind = b.kind === "retail" ? "retail" : "trade";
+    if (lead.kind === "retail") { lead.address = cleanStr(b.address, 300); lead.city = cleanStr(b.city, 100); lead.zip = cleanStr(b.zip, 20); }
+    else { lead.samples = !!b.samples; lead.videoCall = !!b.videoCall; }
+    const priced = items.filter(i => i.lineTotal);
+    if (priced.length) { lead.total = Math.round(priced.reduce((a, i) => a + i.lineTotal, 0) * 100) / 100; lead.currency = loadSite().currency || "MAD"; lead.partialPrices = priced.length < items.length; }
     const leads = loadLeads();
     // same person, same pieces, within 10 minutes (double click, email + WhatsApp) -> keep one request
     const sig = JSON.stringify(items.map(i => [i.id, i.ref || i.size || "", i.qty]));
-    const dup = leads.find(l => l.email.toLowerCase() === email.toLowerCase() && Date.now() - l.date < 10 * 60e3 && JSON.stringify(l.items.map(i => [i.id, i.ref || i.size || "", i.qty])) === sig);
+    const dup = leads.find(l => ((l.email || "").toLowerCase() === email.toLowerCase() && (email || l.phone === cleanStr(b.phone, 40))) && (l.kind || "trade") === lead.kind && Date.now() - l.date < 10 * 60e3 && JSON.stringify(l.items.map(i => [i.id, i.ref || i.size || "", i.qty])) === sig);
     if (dup) { if (lead.via !== dup.via) { dup.via2 = lead.via; writeJSON(LEADS_FILE, leads); } return send(res, 200, { ok: true, id: dup.id, duplicate: true }); }
     leads.unshift(lead); writeJSON(LEADS_FILE, leads.slice(0, 20000)); notifyLead(lead);
     dayRec(today()).q++; statsDirty = true;
@@ -1195,24 +1211,50 @@ async function apiPlus(req, res, url, user) {
 }
 
 /* ---------- Public HTML helpers: SEO tags, maintenance, sitemap, robots ---------- */
-function productFor(url) { const id = url && url.searchParams.get("p"); return id ? loadCatalog().products.find(x => x.id === id) || null : null; }
+function productFor(url) { const id = url && url.searchParams.get("p"); if (!id) return null; const all = loadCatalog().products; return all.find(x => x.id === id) || all.find(x => x.id === id.replace(/-\d$/, "")) || null; }
 function seoInject(html, reqPath, url) {
   const s = loadSite(), base = s.siteUrl || "";
   let title = (/<title>([\s\S]*?)<\/title>/.exec(html) || [])[1] || "Atlas Art Minerals";
   let desc = (/<meta name="description" content="([^"]*)"/.exec(html) || [])[1] || "";
-  let canon = reqPath === "/index.html" ? "/" : reqPath, ogImg = s.ogImage || "", ld = "";
+  let canon = reqPath === "/index.html" ? "/" : reqPath, ogImg = s.ogImage || "assets/selenite-tealights.webp", ld = "";
+  const abs = u => /^https?:/i.test(u) ? u : base + "/" + u, addLd = o => { ld += '<script type="application/ld+json">' + JSON.stringify(Object.assign({ "@context": "https://schema.org" }, o)).replace(/</g, "\\u003c") + "</script>\n"; };
+  const crumbs = l => ({ "@type": "BreadcrumbList", itemListElement: l.map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: abs(u) })) });
+  if (reqPath === "/index.html") addLd({ "@type": "Organization", name: "Atlas Art Minerals", url: base ? base + "/" : undefined, logo: abs("assets/brand/atlas-art-logo-horizontal.svg"), image: abs("assets/photos/workshop-carving.webp"),
+    description: "Family workshop in Agadir, Morocco, carving selenite by hand.", foundingDate: s.founded || undefined, email: s.email || undefined, telephone: s.phone || undefined,
+    address: { "@type": "PostalAddress", streetAddress: s.address || undefined, addressLocality: "Agadir", addressCountry: "MA" } });
+  if (reqPath === "/collection.html") {
+    const cat = loadCatalog(), f = cat.families.find(x => x.id === (url && url.searchParams.get("f"))), list = cat.products.filter(x => !f || x.family === f.id);
+    if (f && list.length) {
+      canon = "/collection.html?f=" + encodeURIComponent(f.id); title = escText(f.name) + " in Moroccan selenite | Atlas Art Minerals"; desc = escAttr((f.blurb ? f.blurb + " " : "") + "Hand-carved in Agadir, shipped worldwide.");
+      html = html.replace(/<title>[\s\S]*?<\/title>/, () => "<title>" + title + "</title>").replace(/<meta name="description" content="[^"]*">/, () => '<meta name="description" content="' + desc + '">');
+      // the generic heading and text are kept in data-all, so "All" can bring them back
+      html = html.replace(/(<h1[^>]*id="coll-title"[^>]*)>([\s\S]*?)<\/h1>/, (m, a, b) => a + ' data-all="' + escAttr(b) + '">' + escText(f.name) + "</h1>").replace(/(<p[^>]*id="family-blurb"[^>]*)>([\s\S]*?)<\/p>/, (m, a, b) => a + ' data-all="' + escAttr(b) + '">' + escText(f.blurb || "") + "</p>");
+    }
+    // plain links for search engines and visitors without JavaScript (replaced by site.js)
+    html = html.replace('<div id="catalog"></div>', () => '<div id="catalog"><ul class="plain-list">' + list.map(x => '<li><a href="product.html?p=' + encodeURIComponent(x.id) + '">' + escText(x.name) + "</a></li>").join("") + "</ul></div>");
+    addLd({ "@type": "ItemList", itemListElement: list.slice(0, 100).map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, url: abs("product.html?p=" + encodeURIComponent(x.id)) })) });
+    addLd(crumbs([["Home", ""], ["Collection", "collection.html"]].concat(f && list.length ? [[f.name, "collection.html?f=" + f.id]] : [])));
+  }
+  const post = reqPath === "/article.html" && url ? loadJournal().posts.find(x => x.id === url.searchParams.get("a") && x.status === "published") : null;
+  if (post) {
+    title = escText(post.seoTitle || post.title) + " | Atlas Art Minerals"; desc = escAttr(post.seoDescription || post.excerpt || ""); canon = "/article.html?a=" + encodeURIComponent(post.id); if (post.cover) ogImg = post.cover;
+    html = html.replace(/<title>[\s\S]*?<\/title>/, () => "<title>" + title + "</title>").replace(/<meta name="description" content="[^"]*">/, () => '<meta name="description" content="' + desc + '">');
+    addLd({ "@type": "Article", headline: post.title, description: post.excerpt || undefined, datePublished: post.date, image: post.cover ? abs(post.cover) : undefined, publisher: { "@type": "Organization", name: "Atlas Art Minerals" } });
+  }
   const prod = reqPath === "/product.html" ? productFor(url) : null;
   if (prod) {
     const fam = (loadCatalog().families.find(f => f.id === prod.family) || {}).name || "";
-    title = escText(prod.name) + " — Atlas Art Minerals";
+    title = escText(prod.name) + ", " + escText(String(prod.finish || "").toLowerCase()) + " | Atlas Art Minerals";
     desc = escAttr((prod.description || (prod.name + ", " + prod.finish + ". Hand-carved in Agadir, Morocco. Trade prices, minimums and private label on request.")).slice(0, 300));
     canon = "/product.html?p=" + encodeURIComponent(prod.id);
     if (prod.img && !/^https?:/i.test(prod.img)) ogImg = prod.img;
     html = html.replace(/<title>[\s\S]*?<\/title>/, "<title>" + title + "</title>").replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + desc + '">');
-    html = html.replace('<h1 class="display-l" id="pd-name"></h1>', '<h1 class="display-l" id="pd-name">' + escText(prod.name) + "</h1>").replace('<p class="eyebrow util" id="pd-eyebrow"></p>', '<p class="eyebrow util" id="pd-eyebrow">' + escText(fam) + "</p>");
+    html = html.replace('<h1 class="display-l" id="pd-name"></h1>', () => '<h1 class="display-l" id="pd-name">' + escText(prod.name) + "</h1>").replace('<p class="lede" id="pd-desc"></p>', () => '<p class="lede" id="pd-desc">' + escText(prod.description || "") + "</p>").replace('<p class="pd-finish" id="pd-finish"></p>', () => '<p class="pd-finish" id="pd-finish">' + escText(prod.finish || "") + "</p>");
+    // real scene photo first for link previews: a cut-out on transparency looks empty there
+    const scene = (prod.images || []).find(i => !/-cut(-[0-9a-f]{6})?\.(webp|png)$/i.test(i)); if (scene && !/^https?:/i.test(scene)) ogImg = scene;
     const j = { "@context": "https://schema.org", "@type": "Product", name: prod.name, description: prod.description || undefined, sku: prod.ref || undefined, material: prod.finish, category: fam || undefined,
       brand: { "@type": "Brand", name: "Atlas Art Minerals" }, image: [prod.img].concat(prod.images || []).filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).slice(0, 6).map(i => /^https?:/i.test(i) ? i : (base || "") + "/" + i) };
-    ld = '<script type="application/ld+json">' + JSON.stringify(j).replace(/</g, "\\u003c") + "</script>\n";
+    addLd(j); addLd(crumbs([["Home", ""], ["Collection", "collection.html"], [fam, "collection.html?f=" + prod.family], [prod.name, "product.html?p=" + encodeURIComponent(prod.id)]].filter(x => x[0])));
   }
   let tags = ld;
   if (base) tags += '<link rel="canonical" href="' + escAttr(base + canon) + '">\n';
@@ -1230,9 +1272,10 @@ function maintenancePage() {
 }
 function sitemap() {
   const base = loadSite().siteUrl || "http://localhost:" + PORT;
-  const urls = PAGES.filter(p => !["article.html", "404.html", "product.html"].includes(p.file)).map(p => [base + "/" + (p.file === "index.html" ? "" : p.file), fs.statSync(path.join(ROOT, p.file)).mtime]);
+  const urls = PAGES.filter(p => !["article.html", "404.html", "product.html", "catalogue.html"].concat(loadJournal().posts.some(x => x.status === "published") ? [] : ["journal.html"]).includes(p.file)).map(p => [base + "/" + (p.file === "index.html" ? "" : p.file), fs.statSync(path.join(ROOT, p.file)).mtime]);
   loadJournal().posts.filter(p => p.status === "published").forEach(p => urls.push([base + "/article.html?a=" + encodeURIComponent(p.id), new Date(p.date + "T12:00:00Z")]));
   const catTime = fs.statSync(CATALOG_FILE).mtime;
+  { const c = loadCatalog(); c.families.forEach(f => { if (c.products.some(p => p.family === f.id)) urls.push([base + "/collection.html?f=" + encodeURIComponent(f.id), catTime]); }); }
   loadCatalog().products.forEach(p => urls.push([base + "/product.html?p=" + encodeURIComponent(p.id), catTime]));
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map(([u, d]) => "  <url><loc>" + escText(u) + "</loc><lastmod>" + new Date(d).toISOString().slice(0, 10) + "</lastmod></url>").join("\n") + "\n</urlset>\n";
 }

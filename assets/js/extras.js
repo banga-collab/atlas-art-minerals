@@ -7,6 +7,9 @@
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* blocked */ } } };
   if (location.search.indexOf("edit=") > -1 && window.top !== window) return;   // inside the admin page editor
 
+  /* no published article yet: no link to an empty Journal */
+  if (window.AAM_JOURNAL_COUNT === 0) Array.prototype.forEach.call(document.querySelectorAll('a[href="journal.html"]'), function (a) { (a.closest("li") || a).hidden = true; });
+
   /* ---------- Language switcher ---------- */
   var host = $(".hd-right");
   if (host && I.langs.length > 1 && !$("#lang-switch")) {
@@ -28,8 +31,8 @@
   if (!window.AAM_STATIC && SITE.cookieBanner !== false && !consent) {
     var bar = document.createElement("div");
     bar.className = "cookie-bar"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Cookies");
-    bar.innerHTML = '<p>' + (SITE.cookieText || "We use anonymous, cookie-free statistics to improve this site. No advertising trackers.") +
-      ' <a href="privacy.html">Privacy</a></p><div><button type="button" class="btn btn-sm" data-c="yes">' + T("Accept") + '</button><button type="button" class="btn-secondary btn-sm" data-c="no">' + T("Decline") + "</button></div>";
+    bar.innerHTML = '<p>' + (SITE.cookieText || T("We count visits anonymously, without cookies or ad trackers.")) +
+      ' <a href="privacy.html">' + T("Privacy") + '</a></p><div><button type="button" class="btn btn-sm" data-c="yes">' + T("Accept") + '</button><button type="button" class="btn btn-secondary btn-sm" data-c="no">' + T("Decline") + "</button></div>";
     // the page view is sent on "Accept", or when the visitor leaves without choosing; never after "Decline"
     var viewSent = false, sendView = function () { if (viewSent) return; viewSent = true; track({ t: "view", path: location.pathname, ref: document.referrer }); };
     bar.addEventListener("click", function (e) {
@@ -66,7 +69,7 @@
       btn.disabled = true; msg.textContent = "";
       fetch("/api/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email, website: f.elements.website.value, lang: window.AAM_LANG, source: location.pathname }) })
         .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Error"); }); })
-        .then(function () { msg.textContent = T("Thank you — you are subscribed."); f.elements.email.value = ""; })
+        .then(function () { msg.textContent = T("Thank you, you are subscribed."); f.elements.email.value = ""; })
         .catch(function (err) { msg.textContent = err.message; })
         .then(function () { btn.disabled = false; });
     });

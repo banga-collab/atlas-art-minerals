@@ -24,7 +24,7 @@
       grid.innerHTML = list.map(function (p) {
         var a = auth(p.author);
         return '<a class="j-card" href="article.html?a=' + encodeURIComponent(p.id) + '"><div class="j-img">' + (p.cover ? '<img src="' + esc(p.cover) + '" alt="" loading="lazy">' : "") + "</div>" +
-          '<div class="j-meta">' + (p.category ? '<span class="cat">' + esc(cat(p.category)) + "</span><span>·</span>" : "") + "<span>" + esc(fmt(p.date)) + "</span>" + (a ? "<span>·</span><span>" + esc(a.name) + "</span>" : "") + "</div>" +
+          '<div class="j-meta">' + (p.category ? '<span class="cat">' + esc(cat(p.category)) + "</span>" : "") + "<span>" + esc(fmt(p.date)) + "</span>" + (a ? "<span>" + esc(a.name) + "</span>" : "") + "</div>" +
           "<h2>" + esc(p.title) + "</h2>" + (p.excerpt ? "<p>" + esc(p.excerpt) + "</p>" : "") + "</a>";
       }).join("");
       var empty = $("#j-empty"); if (empty) empty.hidden = list.length > 0;
@@ -36,13 +36,13 @@
   if (art) {
     var id = new URLSearchParams(location.search).get("a");
     var p = J.posts.find(function (x) { return x.id === id; });
-    if (!p) { art.innerHTML = '<p class="eyebrow">Journal</p><h1 class="display-l">Article not found.</h1><p class="lede">It may have been moved or unpublished.</p><p style="margin-top:24px"><a class="link-accent" href="journal.html">Back to the journal</a></p>'; return; }
-    document.title = (p.seoTitle || p.title) + " — Atlas Art Minerals";
+    if (!p) { art.innerHTML = '<h1 class="display-l">This article is not here.</h1><p class="lede">It may have been moved or unpublished.</p><p style="margin-top:24px"><a class="link-accent" href="journal.html">Back to the journal</a></p>'; return; }
+    document.title = (p.seoTitle || p.title) + " | Atlas Art Minerals";
     var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", p.seoDescription || p.excerpt || "");
     var a = auth(p.author);
     art.innerHTML =
-      '<a class="link-accent" href="journal.html">← Journal</a>' +
-      '<div class="j-meta" style="margin-top:28px">' + (p.category ? '<span class="cat">' + esc(cat(p.category)) + "</span><span>·</span>" : "") + "<span>" + esc(fmt(p.date)) + "</span></div>" +
+      '<a class="link-accent" href="journal.html">All articles</a>' +
+      '<div class="j-meta" style="margin-top:28px">' + (p.category ? '<span class="cat">' + esc(cat(p.category)) + "</span>" : "") + "<span>" + esc(fmt(p.date)) + "</span></div>" +
       '<h1 class="display-l">' + esc(p.title) + "</h1>" + (p.excerpt ? '<p class="lede">' + esc(p.excerpt) + "</p>" : "") +
       (p.cover ? '<div class="cover"><img src="' + esc(p.cover) + '" alt=""></div>' : "") +
       '<div class="prose">' + p.body + "</div>" +

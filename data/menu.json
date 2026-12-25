@@ -86,10 +86,10 @@
     {
       "href": "quote.html",
       "label": {
-        "en": "Quote list",
-        "fr": "Liste de devis",
-        "ar": "قائمة الأسعار",
-        "es": "Lista de presupuesto"
+        "en": "Basket",
+        "fr": "Panier",
+        "ar": "السلة",
+        "es": "Cesta"
       }
     }
   ]

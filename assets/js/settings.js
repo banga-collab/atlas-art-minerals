@@ -9,9 +9,9 @@ window.AAM_SITE = {
  "companies": "50+",
  "team": "100+",
  "warehouses": "4",
- "topbar": "Trade only · Private label · Worldwide shipping from Agadir",
+ "topbar": "Worldwide shipping from Agadir · Single pieces & trade orders",
  "theme": "light",
- "font": "manrope",
+ "font": "geologica",
  "accent": "",
  "radius": 6,
  "showTopbar": true,
@@ -19,7 +19,8 @@ window.AAM_SITE = {
  "imgQuality": 82,
  "imgWebp": true,
  "maintenance": false,
- "siteUrl": "https://atlas-art-site.vercel.app"
+ "siteUrl": "https://atlas-art-site.vercel.app",
+ "reassure": "Hand-carved in Agadir, Morocco; Each piece is unique"
 };
 window.AAM_CONTACT = {
  "phone": "+212 661 685 382",
@@ -28,3 +29,4 @@ window.AAM_CONTACT = {
  "email": "info@atlasart.com",
  "address": "NR 23, Aga Artisania, Lakhyam, Agadir, Morocco"
 };
+window.AAM_JOURNAL_COUNT = 3;

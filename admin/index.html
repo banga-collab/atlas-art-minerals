@@ -8,8 +8,8 @@
 <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=12">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Geologica:wght@400;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css?v=21">
 </head>
 <body>
 
@@ -359,10 +359,10 @@
     <div class="cust-grid">
       <form class="card form" id="cust-form" novalidate>
         <h2>Couleur d'accent</h2>
-        <p class="muted">Boutons « + Ajouter », badge du devis, soulignements.</p>
+        <p class="muted">Survol des boutons et détails.</p>
         <div class="row-gap"><input type="color" id="c-accent" value="#c2622d" aria-label="Couleur d'accent"><input id="c-accent-hex" maxlength="7" aria-label="Code couleur" style="width:110px"><button class="ghost" type="button" id="c-accent-reset">Par défaut</button></div>
         <h2>Police de caractères</h2>
-        <div class="field"><select id="c-font" aria-label="Police"><option value="manrope">Manrope (actuelle)</option><option value="figtree">Figtree</option><option value="instrument">Instrument Sans</option><option value="dmsans">DM Sans</option><option value="bricolage">Bricolage Grotesque</option></select></div>
+        <div class="field"><select id="c-font" aria-label="Police"><option value="geologica">Geologica (actuelle)</option><option value="manrope">Manrope</option><option value="figtree">Figtree</option><option value="instrument">Instrument Sans</option><option value="dmsans">DM Sans</option><option value="bricolage">Bricolage Grotesque</option></select></div>
         <h2>Arrondi des coins</h2>
         <div class="row-gap"><input type="range" id="c-radius" min="0" max="24" step="1" aria-label="Arrondi"><span id="c-radius-v" class="muted">6 px</span></div>
         <h2>Bandeau du haut</h2>
@@ -370,9 +370,9 @@
         <div class="row-end"><button class="btn" type="submit">Enregistrer</button></div>
       </form>
       <div class="card"><h2>Aperçu</h2><div class="cust-prev" id="cust-prev">
-        <div class="cp-top">TRADE ONLY · PRIVATE LABEL</div>
-        <div class="cp-body"><b class="cp-h">Moroccan selenite, made for great shops.</b><p>Hand-carved pieces for the trade.</p>
-        <span class="cp-btn">Browse the collection</span> <span class="cp-add">+ Add to list</span> <span class="cp-badge">3</span></div>
+        <div class="cp-top">Worldwide shipping from Agadir</div>
+        <div class="cp-body"><b class="cp-h">Moroccan selenite, carved to hold light.</b><p>Tealight holders, bowls and bookends.</p>
+        <span class="cp-btn">Browse the collection</span> <span class="cp-add">Add</span> <span class="cp-badge">3</span></div>
       </div></div>
     </div>
   </section>
@@ -563,7 +563,23 @@
         </div>
       </div>
       <h2>Bandeau du haut</h2>
-      <div class="field"><label for="s-topbar">Texte du bandeau</label><input id="s-topbar" name="topbar"></div>
+      <div class="field"><label for="s-topbar">Texte du bandeau <span class="muted">(parties séparées par « · »)</span></label><input id="s-topbar" name="topbar"></div>
+      <h2>Vente aux particuliers et aux professionnels</h2>
+      <div class="grid2">
+        <div class="field"><label for="s-currency">Devise des prix publics</label><input id="s-currency" name="currency" placeholder="MAD, €, $…" maxlength="8"></div>
+        <div class="field"><label for="s-shippingNote">Livraison (particuliers) <span class="muted">(affiché sous le prix)</span></label><input id="s-shippingNote" name="shippingNote" placeholder="ex. Livraison au Maroc en 3–5 jours, frais confirmés à la commande"></div>
+        <div class="field"><label for="s-leadTime">Délai de fabrication pro (par défaut)</label><input id="s-leadTime" name="leadTime" placeholder="ex. 4 à 6 semaines"></div>
+        <div class="field"><label for="s-incoterms">Conditions de livraison pro</label><input id="s-incoterms" name="incoterms" placeholder="ex. EXW Agadir · FOB Casablanca · DDP sur demande"></div>
+        <div class="field"><label for="s-samples">Échantillons</label><select id="s-samples" name="samples"><option value="">— ne pas afficher —</option><option value="yes">Disponibles sur demande</option><option value="no">Non disponibles</option></select></div>
+      </div>
+      <div class="field"><label for="s-reassure">Points de réassurance <span class="muted">(affichés près du bouton, séparés par « ; »)</span></label><input id="s-reassure" name="reassure" placeholder="Taillé à la main à Agadir ; Chaque pièce est unique ; Emballage export protégé"></div>
+      <div class="field"><label for="s-clients">Clients / références <span class="muted">(noms séparés par « ; », affichés sur l'accueil — seulement des clients réels)</span></label><input id="s-clients" name="clients"></div>
+      <h2>Identité de l'entreprise (pied de page)</h2>
+      <div class="grid2">
+        <div class="field"><label for="s-legalName">Raison sociale</label><input id="s-legalName" name="legalName"></div>
+        <div class="field"><label for="s-rc">RC</label><input id="s-rc" name="rc"></div>
+        <div class="field"><label for="s-ice">ICE</label><input id="s-ice" name="ice"></div>
+      </div>
       <div class="row-end"><button class="btn" type="submit">Enregistrer</button></div>
     </form>
   </section>
@@ -596,12 +612,14 @@
           <button class="ghost" type="button" id="ph-lib">Médiathèque</button>
           <button class="ghost" type="button" id="ph-link">Depuis un lien</button>
         </div>
+        <label class="check small"><input type="checkbox" id="ph-auto" checked> Enlever le fond uni automatiquement (détourage)</label>
+        <p class="muted small" style="margin:0">Photo prise sur un fond clair et uni : la pièce est découpée et posée sur la couleur de sa famille. Le bouton ✂ annule ou relance.</p>
         <div class="e-link" id="e-link" hidden>
           <input id="e-link-url" type="url" placeholder="https://… (Webp, JPG, PNG, Google Drive, Dropbox)" aria-label="Lien de la photo">
           <button class="btn" type="button" id="e-link-go">Récupérer</button>
         </div>
         <div class="field"><label for="e-bg">Type de photo</label>
-          <select id="e-bg" name="bg"><option value="white">Fond blanc (détouré)</option><option value="cloth">Fond gris / tissu</option><option value="scene">Mise en scène</option></select></div>
+          <select id="e-bg" name="bg"><option value="white">Fond blanc</option><option value="cloth">Fond gris / tissu</option><option value="scene">Mise en scène</option></select></div>
       </div>
       <div class="fields">
         <div class="field"><label for="e-name">Nom *</label><input id="e-name" name="name" required maxlength="140"><span class="err-s">Le nom est obligatoire.</span></div>
@@ -610,10 +628,16 @@
           <div class="field"><label for="e-finish">Matière</label><input id="e-finish" name="finish" list="finishes" maxlength="60"><datalist id="finishes"></datalist></div>
           <div class="field"><label for="e-ref">Référence</label><input id="e-ref" name="ref" maxlength="60"></div>
           <div class="field"><label for="e-sizes">Tailles / dimensions</label><input id="e-sizes" name="sizes" maxlength="200" placeholder="ex. S 6 cm · M 8 cm · L 10 cm"></div>
+          <div class="field"><label for="e-price">Prix public <span class="muted">(si une seule taille ; sinon prix par taille plus bas)</span></label><input id="e-price" inputmode="decimal" maxlength="12" placeholder="ex. 250"></div>
+          <div class="field"><label for="e-set">Ensemble <span class="muted">(même mot = « Complétez l'ensemble »)</span></label><input id="e-set" maxlength="80" placeholder="ex. Spa, Lune, Ramadan"></div>
+          <div class="field"><label for="e-moq">Minimum de commande pro</label><input id="e-moq" maxlength="80" placeholder="ex. 12 pièces"></div>
+          <div class="field"><label for="e-carton">Pièces par carton</label><input id="e-carton" maxlength="80" placeholder="ex. 24"></div>
+          <div class="field"><label for="e-lead">Délai de fabrication <span class="muted">(sinon délai par défaut)</span></label><input id="e-lead" maxlength="80" placeholder="ex. 3 semaines"></div>
         </div>
         <div class="field"><label for="e-desc">Description</label><textarea id="e-desc" name="description" maxlength="1200" rows="4"></textarea></div>
         <div class="field"><label for="e-long">Description longue <span class="muted">(fiche détaillée)</span></label><textarea id="e-long" maxlength="6000" rows="4"></textarea></div>
-        <div class="e-vars" id="e-vars" hidden></div>
+        <div class="e-vars" id="e-meta" hidden></div>
+        <div class="e-vars" id="e-vars"></div>
         <label class="check"><input type="checkbox" id="e-feat" name="featured"> Mettre en vedette sur la page d'accueil</label>
       </div>
     </div>
@@ -689,9 +713,9 @@
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="admin.js?v=13"></script>
-<script src="editor.js?v=3"></script>
-<script src="cms.js?v=5"></script>
-<script src="plus.js?v=6"></script>
+<script src="admin.js?v=22"></script>
+<script src="editor.js?v=20"></script>
+<script src="cms.js?v=21"></script>
+<script src="plus.js?v=20"></script>
 </body>
 </html>

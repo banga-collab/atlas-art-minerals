@@ -21,3 +21,6 @@ assets/brand/icons-v3/
 assets/brand/palettes/
 node_modules/
 .claude/
+
+# prospect lists (private)
+prospects/

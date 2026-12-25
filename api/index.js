@@ -23,10 +23,11 @@ module.exports = async (req, res) => {
   try { handle = await getApp(); } catch (e) {
     console.error("[vfs] start", e.message);
     res.statusCode = 503; res.setHeader("Content-Type", "text/html; charset=utf-8"); res.setHeader("Retry-After", "60");
+    const why = e.status === 401 ? " (code 401 : clé invalide ou expirée)" : e.status ? " (code " + e.status + " sur " + ((e.message.match(/repos\/([^/]+\/[^/ ]+)/) || [])[1] || "GitHub") + ")" : "";
     const hint = e.status === 404 || e.status === 403 || e.status === 401
       ? "La clé GitHub (GH_TOKEN) n'a pas accès aux dépôts. Dans GitHub › Settings › Developer settings › Fine-grained tokens, donnez-lui l'accès à " + vfs.repos().public + " et " + vfs.repos().private + " avec « Contents : Read and write »."
       : "Connexion à GitHub impossible pour le moment. Réessayez dans une minute.";
-    return res.end('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atlas Art Minerals</title><body style="font:16px/1.6 system-ui;background:#f7f3ec;color:#1a1918;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px"><main style="max-width:560px"><h1 style="font-size:22px">Le site redémarre…</h1><p>' + hint.replace(/</g, "&lt;") + "</p></main></body>");
+    return res.end('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atlas Art Minerals</title><body style="font:16px/1.6 system-ui;background:#f7f3ec;color:#1a1918;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px"><main style="max-width:560px"><h1 style="font-size:22px">Le site redémarre…</h1><p>' + (hint + why).replace(/</g, "&lt;") + "</p></main></body>");
   }
   const writes = req.method !== "GET" && req.method !== "HEAD";
   // hold the response of a save until GitHub has the commit, so an error can still be reported

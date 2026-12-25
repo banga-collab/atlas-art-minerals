@@ -130,10 +130,14 @@
     var s = sizeInfo(p), v = (p.variants || [])[0]; if (s) return s;
     var d = v ? dims([v.l, v.w, v.h]) : ""; return d || p.finish || "";
   }
+  function inUse(p) {   // a real photo of the piece in a room, shown when the pointer is on the card
+    var s = isCut(p.img) && (p.images || []).filter(function (u) { return u && !isCut(u) && u !== p.img; })[0];
+    return s ? '<img class="in-use" src="' + esc(s) + '" alt="" loading="lazy" decoding="async">' : "";
+  }
   function cardHTML(p, h) {
     h = h || "h3";
     return '<article class="card" data-card="' + esc(p.id) + '">' +
-      '<a href="' + productUrl(p.id) + '" ' + plateAttrs(p, p.img) + ' tabindex="-1" aria-hidden="true">' + plateInner(p, p.img) + "</a>" +
+      '<a href="' + productUrl(p.id) + '" ' + plateAttrs(p, p.img) + ' tabindex="-1" aria-hidden="true">' + plateInner(p, p.img) + inUse(p) + "</a>" +
       '<div class="txt"><' + h + '><a href="' + productUrl(p.id) + '">' + esc(shortName(p)) + "</a></" + h + '><p class="meta">' + esc(cardMeta(p)) + "</p>" + (priceLabel(p) ? '<p class="price">' + esc(priceLabel(p)) + "</p>" : "") + "</div>" +
       '<div class="actions" data-controls></div></article>';
   }

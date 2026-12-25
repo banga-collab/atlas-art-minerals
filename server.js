@@ -1251,9 +1251,9 @@ function seoInject(html, reqPath, url) {
     html = html.replace(/<title>[\s\S]*?<\/title>/, "<title>" + title + "</title>").replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + desc + '">');
     html = html.replace('<h1 class="display-l" id="pd-name"></h1>', () => '<h1 class="display-l" id="pd-name">' + escText(prod.name) + "</h1>").replace('<p class="lede" id="pd-desc"></p>', () => '<p class="lede" id="pd-desc">' + escText(prod.description || "") + "</p>").replace('<p class="pd-finish" id="pd-finish"></p>', () => '<p class="pd-finish" id="pd-finish">' + escText(prod.finish || "") + "</p>");
     // real scene photo first for link previews: a cut-out on transparency looks empty there
-    const scene = (prod.images || []).find(i => !/-cut(-[0-9a-f]{6})?\.(webp|png)$/i.test(i)); if (scene && !/^https?:/i.test(scene)) ogImg = scene;
+    const scene = (prod.images || []).find(i => !/-cut(-[0-9a-f]{6})?\.(webp|png)$/i.test(i)); if (scene && !/^https?:/i.test(scene)) ogImg = scene; else if (ogImg === prod.img) ogImg = sharePic(ogImg);
     const j = { "@context": "https://schema.org", "@type": "Product", name: prod.name, description: prod.description || undefined, sku: prod.ref || undefined, material: prod.finish, category: fam || undefined,
-      brand: { "@type": "Brand", name: "Atlas Art Minerals" }, image: [prod.img].concat(prod.images || []).filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).slice(0, 6).map(i => /^https?:/i.test(i) ? i : (base || "") + "/" + i) };
+      brand: { "@type": "Brand", name: "Atlas Art Minerals" }, image: [prod.img].concat(prod.images || []).filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).slice(0, 6).map(sharePic).map(i => /^https?:/i.test(i) ? i : (base || "") + "/" + i) };
     addLd(j); addLd(crumbs([["Home", ""], ["Collection", "collection.html"], [fam, "collection.html?f=" + prod.family], [prod.name, "product.html?p=" + encodeURIComponent(prod.id)]].filter(x => x[0])));
   }
   let tags = ld;
@@ -1265,6 +1265,12 @@ function seoInject(html, reqPath, url) {
   if (s.googleVerification) tags += '<meta name="google-site-verification" content="' + escAttr(s.googleVerification) + '">\n';
   html = html.replace(/<meta property="og:[^>]*>\n?/g, "");
   return html.replace("</head>", tags + "</head>");
+}
+/* Link previews and Google need a picture with a background: the ready-made share picture of a cut-out, else its original photo */
+function sharePic(u) {
+  if (!/-cut(-[0-9a-f]{6})?\.(webp|png)$/i.test(u) || /^https?:/i.test(u)) return u;
+  const own = "assets/share/" + path.basename(u).replace(/\.(webp|png)$/i, ".jpg"), orig = u.replace(/-cut(-[0-9a-f]{6})?(\.\w+)$/i, "$2");
+  return [own, orig].find(f => fs.existsSync(path.join(ROOT, f))) || u;
 }
 function maintenancePage() {
   const s = loadSite();

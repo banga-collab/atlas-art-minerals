@@ -61,7 +61,7 @@ function copyDir(src, dst, rel) {
     cleanUrls: false, trailingSlash: false, redirects,
     headers: [
       { source: "/(.*)", headers: [{ key: "X-Content-Type-Options", value: "nosniff" }, { key: "X-Frame-Options", value: "SAMEORIGIN" }, { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" }] },
-      { source: "/assets/(products|photos|brand|uploads)/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=604800" }] }
+      { source: "/assets/(products|photos|brand|uploads|share)/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=604800" }] }
     ]
   }, null, 2) + "\n");
   fs.writeFileSync(path.join(OUT, ".gitignore"), ".vercel\n");

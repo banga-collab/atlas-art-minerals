@@ -420,8 +420,7 @@ input[type=range] { accent-color: var(--accent); flex: 1; }
 .pub-card { margin-bottom: 20px; border-left: 3px solid oklch(0.6 0.09 78); }
 
 /* pieces without background, on their family colour (same colours as the site) */
-.f-light { --plate: #734e3b; } .f-bowls { --plate: #345f4f; } .f-lamps { --plate: #344f6d; } .f-objects { --plate: #876438; } .f-onyx { --plate: #60674d; }
-.ph.cut, .list .thumb.cut { background: var(--plate, #5f524c); }
+.ph.cut, .list .thumb.cut { background: var(--plate, #342721); }
 .ph.cut img, .list .thumb.cut img { object-fit: contain; width: 80%; height: 80%; mix-blend-mode: normal; }
 .as-th { background: #8d8680; }
 .sz input, .sz select { min-height: 36px; padding: 4px 8px; } .sz td, .sz th { padding: 4px 4px 4px 0; text-align: left; font-size: 13px; } #e-vars { display: grid; gap: 10px; } #e-vars .ghost { justify-self: start; }

@@ -79,13 +79,33 @@
     var X0 = W, Y0 = H, X1 = 0, Y1 = 0;
     for (i = 0; i < N; i++) { f[i] = lab[i] && sizes[lab[i]] > big * .12 ? 1 : 0; }
     if (opt.hull) hull(f, W, H);
+    var e = Math.max(1, Math.round(Math.min(W, H) * .0022)), er = box(f, W, H, e); for (i = 0; i < N; i++) f[i] = f[i] && er[i] > .97 ? 1 : 0;   // drop the white rim of the studio background
     var a = box(box(f, W, H, 1), W, H, 1), o = new Uint8ClampedArray(N * 4);
     for (i = 0; i < N; i++) { var al = Math.max(0, Math.min(1, (a[i] - .6) * 2.6)); o[i * 4] = px[i * 4]; o[i * 4 + 1] = px[i * 4 + 1]; o[i * 4 + 2] = px[i * 4 + 2]; o[i * 4 + 3] = al * 255; if (al > .05) { x = i % W; y = (i - x) / W; if (x < X0) X0 = x; if (x > X1) X1 = x; if (y < Y0) Y0 = y; if (y > Y1) Y1 = y; } }
     if (X1 <= X0 || Y1 <= Y0) return null;
     var touches = (X0 < 2 ? 1 : 0) + (Y0 < 2 ? 1 : 0) + (X1 > W - 3 ? 1 : 0) + (Y1 > H - 3 ? 1 : 0); if (touches > 1) return null;
     var w = X1 - X0 + 1, h = Y1 - Y0 + 1, res = new Uint8ClampedArray(w * h * 4);
     for (y = 0; y < h; y++) res.set(o.subarray(((Y0 + y) * W + X0) * 4, ((Y0 + y) * W + X0 + w) * 4), y * w * 4);
+    tone(res);
     return { data: res, width: w, height: h };
+  }
+  /* White stone photographed on white comes out grey: bring it to the same brightness as the rest of the catalogue.
+     Coloured pieces (onyx, wood) keep their own light. */
+  function tone(d) {
+    var L = [], C = [], i, l, step = Math.max(4, Math.floor(d.length / 4 / 60000) * 4);
+    for (i = 0; i < d.length; i += step) if (d[i + 3] > 240) { L.push((d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) / 255); C.push((Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2])) / 255); }
+    if (L.length < 200) return;
+    var asc = function (a, b) { return a - b; }; L.sort(asc); C.sort(asc);
+    var at = function (a, q) { return a[Math.min(a.length - 1, Math.floor(a.length * q))]; };
+    if (at(C, .5) >= .13) return;
+    var lo = at(L, .02), hi = at(L, .993), gain = Math.max(1, Math.min(2.1, .585 / Math.max(hi - lo, .05)));
+    var mid = Math.max(.2, Math.min(.95, .985 - (hi - at(L, .5)) * gain)), pw = Math.max(.75, Math.min(1.9, Math.log(.78) / Math.log(mid)));
+    for (i = 0; i < d.length; i += 4) {
+      if (!d[i + 3]) continue;
+      l = Math.max(.02, (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) / 255);
+      var k = Math.pow(Math.max(.02, Math.min(1, .985 - (hi - l) * gain)), pw) / l;
+      d[i] *= k; d[i + 1] *= k * .965; d[i + 2] *= k * .92;
+    }
   }
   if (typeof module !== "undefined" && module.exports) module.exports = cutout; else root.AAM_CUTOUT = cutout;
 })(this);

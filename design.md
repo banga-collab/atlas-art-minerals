@@ -2,10 +2,11 @@
 
 > This section is the site as it is now. Everything under "History" describes earlier versions.
 
-- **Idea:** stone that holds light. Pieces are cut out of their studio photo and stand on a coloured plate, one colour per family. Candle holders can be lit: the plate goes dark and the stone turns amber. The lit look is a CSS effect on the real photo, not a second photo.
+- **Idea:** stone that holds light. Every piece stands on the same dark brown ground, softly lit from behind, so white selenite is the brightest thing on the page. Candle holders can be lit: the ground goes darker and the stone turns amber. The lit look is a CSS effect on the real photo. Where a real photo in a room exists, it shows on hover and in the product gallery.
 - **Type:** Geologica, one family; the `SHRP` axis at 100 for large headings, 0 for text. No small uppercase labels.
-- **Colours** (tokens at the top of `assets/css/gallery.css`): paper background, dark brown "dusk", plates `--p-light` clay, `--p-bowls` green, `--p-lamps` blue, `--p-objects` ochre, `--p-onyx` olive. White text on a plate must keep 4.5:1. The admin copies these colours in `admin/cms.js` (`FAM_COL`) and `admin/admin.css`: change them together. A colour chosen in the admin overrides the token.
-- **Cut-outs:** file name contains `-cut`; `assets/js/cutout.js` makes them, in the admin, on upload. Any other photo fills its frame as a scene.
+- **Colours** (tokens at the top of `assets/css/gallery.css`): paper background, dark brown "dusk", one ground `--p-ground` for all families. A colour chosen for a family in the admin overrides it. The previous version had one colour per family; the client found the photos poor on it.
+- **Cut-outs:** file name contains `-cut`; the original studio photo sits beside it under the same name without `-cut`. White stone is brought to one common brightness, trimmed to its base so it stands on the ground. `assets/js/cutout.js` does this in the admin on upload. Any other photo fills its frame as a scene.
+- **Link previews:** `assets/share/*.jpg`, one per main cut-out (`python tools/share-pictures.py`). Without one, `server.js` falls back to the original photo.
 - **True scale:** `toScale` in `site.js` draws the sizes of a piece from their height in cm, with a mark every 5 cm. Wrong dimensions give a wrong drawing.
 - **Motion:** three candles light on the home photo; lit plates flicker slightly. Everything stops with `prefers-reduced-motion`.
 - **Files:** `gallery.css` (only stylesheet), `site.js` (cards, collection, product, basket), `extras.js`, `journal-page.js`, `catalogue.js`, `i18n-runtime.js`. Raise `?v=` on every page after changing one.

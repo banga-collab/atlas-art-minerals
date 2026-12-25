@@ -33,7 +33,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-tealight-holder-rough-round-l-259ea3-cut.webp",
+  "img": "assets/products/white-selenite-tealight-holder-rough-round-l-259ea3-cut-d25a01.webp",
   "ref": "SWT7933",
   "sizes": "L · M · S",
   "description": "A round holder with a hand-textured surface. Lit, the grooves catch the flame and the whole stone turns amber.",
@@ -51,7 +51,7 @@ window.AAM_PRODUCTS = [
     "ph": 10,
     "packWeight": 1075,
     "volume": 0.2,
-    "img": "assets/products/white-selenite-tealight-holder-rough-round-l-259ea3-cut.webp"
+    "img": "assets/products/white-selenite-tealight-holder-rough-round-l-259ea3-cut-d25a01.webp"
    },
    {
     "size": "M",
@@ -65,7 +65,7 @@ window.AAM_PRODUCTS = [
     "ph": 10,
     "packWeight": 1110,
     "volume": 0.22,
-    "img": "assets/products/white-selenite-tealight-holder-rough-round-m-0e53bc-cut.webp"
+    "img": "assets/products/white-selenite-tealight-holder-rough-round-m-0e53bc-cut-d25a01.webp"
    },
    {
     "size": "S",
@@ -79,14 +79,14 @@ window.AAM_PRODUCTS = [
     "ph": 10,
     "packWeight": 730,
     "volume": 0.2,
-    "img": "assets/products/white-selenite-tealight-holder-rough-round-s-274a3f-cut.webp"
+    "img": "assets/products/white-selenite-tealight-holder-rough-round-s-274a3f-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-tealight-holder-rough-round-l-259ea3-cut.webp",
+   "assets/products/white-selenite-tealight-holder-rough-round-l-259ea3-cut-d25a01.webp",
    "assets/products/rough-round-tealight-holder-lit.webp",
-   "assets/products/white-selenite-tealight-holder-rough-round-m-0e53bc-cut.webp",
-   "assets/products/white-selenite-tealight-holder-rough-round-s-274a3f-cut.webp"
+   "assets/products/white-selenite-tealight-holder-rough-round-m-0e53bc-cut-d25a01.webp",
+   "assets/products/white-selenite-tealight-holder-rough-round-s-274a3f-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -100,7 +100,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-icycle-tealight-holder-round-l-d2f282-cut.webp",
+  "img": "assets/products/white-selenite-icycle-tealight-holder-round-l-d2f282-cut-d25a01.webp",
   "ref": "SWT7310",
   "sizes": "L · M · S",
   "description": "Upright splinters of selenite left at different heights around the candle, like a small crown of ice.",
@@ -118,7 +118,7 @@ window.AAM_PRODUCTS = [
     "ph": 14,
     "packWeight": 1300,
     "volume": 0.4368,
-    "img": "assets/products/white-selenite-icycle-tealight-holder-round-l-d2f282-cut.webp"
+    "img": "assets/products/white-selenite-icycle-tealight-holder-round-l-d2f282-cut-d25a01.webp"
    },
    {
     "size": "M",
@@ -132,7 +132,7 @@ window.AAM_PRODUCTS = [
     "ph": 14,
     "packWeight": 1270,
     "volume": 0.4368,
-    "img": "assets/products/white-selenite-icycle-tealight-holder-round-m-44163a-cut.webp"
+    "img": "assets/products/white-selenite-icycle-tealight-holder-round-m-44163a-cut-d25a01.webp"
    },
    {
     "size": "S",
@@ -146,13 +146,13 @@ window.AAM_PRODUCTS = [
     "ph": 12,
     "packWeight": 1000,
     "volume": 0.3744,
-    "img": "assets/products/white-selenite-icycle-tealight-holder-round-m-44163a-cut.webp"
+    "img": "assets/products/white-selenite-icycle-tealight-holder-round-m-44163a-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-icycle-tealight-holder-round-l-d2f282-cut.webp",
+   "assets/products/white-selenite-icycle-tealight-holder-round-l-d2f282-cut-d25a01.webp",
    "assets/products/white-selenite-icycle-thl-round.webp",
-   "assets/products/white-selenite-icycle-tealight-holder-round-m-44163a-cut.webp"
+   "assets/products/white-selenite-icycle-tealight-holder-round-m-44163a-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -166,7 +166,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-cube-tealight-holder-l-fd5047-cut.webp",
+  "img": "assets/products/white-selenite-cube-tealight-holder-l-fd5047-cut-d25a01.webp",
   "ref": "SWT7753",
   "sizes": "L · S",
   "description": "A plain cube cut square from one block, with a single tealight set into the top. The grain runs top to bottom.",
@@ -184,7 +184,7 @@ window.AAM_PRODUCTS = [
     "ph": 12,
     "packWeight": 2364,
     "volume": 0.3456,
-    "img": "assets/products/white-selenite-cube-tealight-holder-l-fd5047-cut.webp"
+    "img": "assets/products/white-selenite-cube-tealight-holder-l-fd5047-cut-d25a01.webp"
    },
    {
     "size": "S",
@@ -198,13 +198,13 @@ window.AAM_PRODUCTS = [
     "ph": 10,
     "packWeight": 1225,
     "volume": 0.2,
-    "img": "assets/products/white-selenite-cube-tealight-holder-s-ee747f-cut.webp"
+    "img": "assets/products/white-selenite-cube-tealight-holder-s-ee747f-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-cube-tealight-holder-l-fd5047-cut.webp",
+   "assets/products/white-selenite-cube-tealight-holder-l-fd5047-cut-d25a01.webp",
    "assets/products/white-selenite-cube-tealight-holder.webp",
-   "assets/products/white-selenite-cube-tealight-holder-s-ee747f-cut.webp"
+   "assets/products/white-selenite-cube-tealight-holder-s-ee747f-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -218,7 +218,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-tealight-holder-net-glow-m-f167eb-cut.webp",
+  "img": "assets/products/white-selenite-tealight-holder-net-glow-m-f167eb-cut-d25a01.webp",
   "ref": "SWT7934",
   "sizes": "M",
   "description": "The top is cut into a grid of small points around the candle, over a smooth drum of selenite.",
@@ -236,11 +236,11 @@ window.AAM_PRODUCTS = [
     "ph": 12,
     "packWeight": 1910,
     "volume": 4952015.462,
-    "img": "assets/products/white-selenite-tealight-holder-net-glow-m-f167eb-cut.webp"
+    "img": "assets/products/white-selenite-tealight-holder-net-glow-m-f167eb-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-tealight-holder-net-glow-m-f167eb-cut.webp"
+   "assets/products/white-selenite-tealight-holder-net-glow-m-f167eb-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -254,7 +254,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-tealight-holder-cascade-xl-15d774-cut.webp",
+  "img": "assets/products/white-selenite-tealight-holder-cascade-xl-15d774-cut-d25a01.webp",
   "ref": "SWT7133",
   "sizes": "XL · L · M · S",
   "description": "Raw layers step inwards towards the candle, so light falls down the stone in ledges. The largest size stands 21 cm tall.",
@@ -272,7 +272,7 @@ window.AAM_PRODUCTS = [
     "ph": 23,
     "packWeight": 9200,
     "volume": 2.4334,
-    "img": "assets/products/white-selenite-tealight-holder-cascade-xl-15d774-cut.webp"
+    "img": "assets/products/white-selenite-tealight-holder-cascade-xl-15d774-cut-d25a01.webp"
    },
    {
     "size": "L",
@@ -286,7 +286,7 @@ window.AAM_PRODUCTS = [
     "ph": 16,
     "packWeight": 3650,
     "volume": 0.8192,
-    "img": "assets/products/white-selenite-tealight-holder-cascade-l-6563fa-cut.webp"
+    "img": "assets/products/white-selenite-tealight-holder-cascade-l-6563fa-cut-d25a01.webp"
    },
    {
     "size": "M",
@@ -300,7 +300,7 @@ window.AAM_PRODUCTS = [
     "ph": 14,
     "packWeight": 2370,
     "volume": 0.5488,
-    "img": "assets/products/white-selenite-tealight-holder-cascade-m-c09d65-cut.webp"
+    "img": "assets/products/white-selenite-tealight-holder-cascade-m-c09d65-cut-d25a01.webp"
    },
    {
     "size": "S",
@@ -314,14 +314,14 @@ window.AAM_PRODUCTS = [
     "ph": 10,
     "packWeight": 910,
     "volume": 0.22,
-    "img": "assets/products/white-selenite-tealight-holder-cascade-s-c8068d-cut.webp"
+    "img": "assets/products/white-selenite-tealight-holder-cascade-s-c8068d-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-tealight-holder-cascade-xl-15d774-cut.webp",
-   "assets/products/white-selenite-tealight-holder-cascade-l-6563fa-cut.webp",
-   "assets/products/white-selenite-tealight-holder-cascade-m-c09d65-cut.webp",
-   "assets/products/white-selenite-tealight-holder-cascade-s-c8068d-cut.webp"
+   "assets/products/white-selenite-tealight-holder-cascade-xl-15d774-cut-d25a01.webp",
+   "assets/products/white-selenite-tealight-holder-cascade-l-6563fa-cut-d25a01.webp",
+   "assets/products/white-selenite-tealight-holder-cascade-m-c09d65-cut-d25a01.webp",
+   "assets/products/white-selenite-tealight-holder-cascade-s-c8068d-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -335,7 +335,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-golden-tealight-holder-l-2a906d-cut.webp",
+  "img": "assets/products/white-selenite-golden-tealight-holder-l-2a906d-cut-d25a01.webp",
   "ref": "SWT1003",
   "sizes": "L · M · S",
   "description": "A smooth round holder with patches of gold on the stone. No two are marked the same way.",
@@ -353,7 +353,7 @@ window.AAM_PRODUCTS = [
     "ph": 12,
     "packWeight": 1900,
     "volume": 0.3456,
-    "img": "assets/products/white-selenite-golden-tealight-holder-l-2a906d-cut.webp"
+    "img": "assets/products/white-selenite-golden-tealight-holder-l-2a906d-cut-d25a01.webp"
    },
    {
     "size": "M",
@@ -367,7 +367,7 @@ window.AAM_PRODUCTS = [
     "ph": 12,
     "packWeight": 1300,
     "volume": 0.24,
-    "img": "assets/products/white-selenite-golden-tealight-holder-m-0cd511-cut.webp"
+    "img": "assets/products/white-selenite-golden-tealight-holder-m-0cd511-cut-d25a01.webp"
    },
    {
     "size": "S",
@@ -381,13 +381,13 @@ window.AAM_PRODUCTS = [
     "ph": 10,
     "packWeight": 1017,
     "volume": 0.2,
-    "img": "assets/products/white-selenite-golden-tealight-holder-s-535885-cut.webp"
+    "img": "assets/products/white-selenite-golden-tealight-holder-s-535885-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-golden-tealight-holder-l-2a906d-cut.webp",
-   "assets/products/white-selenite-golden-tealight-holder-m-0cd511-cut.webp",
-   "assets/products/white-selenite-golden-tealight-holder-s-535885-cut.webp"
+   "assets/products/white-selenite-golden-tealight-holder-l-2a906d-cut-d25a01.webp",
+   "assets/products/white-selenite-golden-tealight-holder-m-0cd511-cut-d25a01.webp",
+   "assets/products/white-selenite-golden-tealight-holder-s-535885-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -401,7 +401,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-stairs-tealight-holder-selenite-round-l-0c5b95-cut.webp",
+  "img": "assets/products/white-selenite-stairs-tealight-holder-selenite-round-l-0c5b95-cut-d25a01.webp",
   "ref": "SWT7311",
   "sizes": "L · M · S",
   "description": "A tall back of stepped selenite rises behind the flame and works as a reflector.",
@@ -419,7 +419,7 @@ window.AAM_PRODUCTS = [
     "ph": 23,
     "packWeight": 1200,
     "volume": 0.46,
-    "img": "assets/products/white-selenite-stairs-tealight-holder-selenite-round-l-0c5b95-cut.webp"
+    "img": "assets/products/white-selenite-stairs-tealight-holder-selenite-round-l-0c5b95-cut-d25a01.webp"
    },
    {
     "size": "M",
@@ -433,7 +433,7 @@ window.AAM_PRODUCTS = [
     "ph": 19,
     "packWeight": 860,
     "volume": 0.38,
-    "img": "assets/products/white-selenite-stairs-tealight-holder-selenite-round-m-7bab1e-cut.webp"
+    "img": "assets/products/white-selenite-stairs-tealight-holder-selenite-round-m-7bab1e-cut-d25a01.webp"
    },
    {
     "size": "S",
@@ -447,13 +447,13 @@ window.AAM_PRODUCTS = [
     "ph": 19,
     "packWeight": 850,
     "volume": 0.38,
-    "img": "assets/products/white-selenite-stairs-tealight-holder-selenite-round-s-6512f5-cut.webp"
+    "img": "assets/products/white-selenite-stairs-tealight-holder-selenite-round-s-6512f5-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-stairs-tealight-holder-selenite-round-l-0c5b95-cut.webp",
-   "assets/products/white-selenite-stairs-tealight-holder-selenite-round-m-7bab1e-cut.webp",
-   "assets/products/white-selenite-stairs-tealight-holder-selenite-round-s-6512f5-cut.webp"
+   "assets/products/white-selenite-stairs-tealight-holder-selenite-round-l-0c5b95-cut-d25a01.webp",
+   "assets/products/white-selenite-stairs-tealight-holder-selenite-round-m-7bab1e-cut-d25a01.webp",
+   "assets/products/white-selenite-stairs-tealight-holder-selenite-round-s-6512f5-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -467,7 +467,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-hurricane-xxl-cdad7a-cut.webp",
+  "img": "assets/products/white-selenite-hurricane-xxl-cdad7a-cut-d25a01.webp",
   "ref": "SWO7120",
   "sizes": "XXL",
   "description": "A wide open cylinder in selenite for a large pillar candle, and the heaviest hurricane in the range at 7.8 kg.",
@@ -484,11 +484,11 @@ window.AAM_PRODUCTS = [
     "ph": 26,
     "packWeight": 7950,
     "volume": 3.5152,
-    "img": "assets/products/white-selenite-hurricane-xxl-cdad7a-cut.webp"
+    "img": "assets/products/white-selenite-hurricane-xxl-cdad7a-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-hurricane-xxl-cdad7a-cut.webp"
+   "assets/products/white-selenite-hurricane-xxl-cdad7a-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -502,7 +502,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/multi-tealight-holder-l-9762ef-cut.webp",
+  "img": "assets/products/multi-tealight-holder-l-9762ef-cut-d25a01.webp",
   "ref": "SWT7535",
   "sizes": "L · M · S · XS",
   "description": "A rounded log with candles set in a row along the top, for a table centre or a mantelpiece.",
@@ -519,7 +519,7 @@ window.AAM_PRODUCTS = [
     "ph": 10,
     "packWeight": 4480,
     "volume": 0.68,
-    "img": "assets/products/multi-tealight-holder-l-9762ef-cut.webp"
+    "img": "assets/products/multi-tealight-holder-l-9762ef-cut-d25a01.webp"
    },
    {
     "size": "M",
@@ -533,7 +533,7 @@ window.AAM_PRODUCTS = [
     "ph": 5,
     "packWeight": 2530,
     "volume": 0.286,
-    "img": "assets/products/multi-tealight-holder-m-c9afbc-cut.webp"
+    "img": "assets/products/multi-tealight-holder-m-c9afbc-cut-d25a01.webp"
    },
    {
     "size": "S",
@@ -547,7 +547,7 @@ window.AAM_PRODUCTS = [
     "ph": 10,
     "packWeight": 2370,
     "volume": 0.44,
-    "img": "assets/products/multi-tealight-holder-s-c7b2ad-cut.webp"
+    "img": "assets/products/multi-tealight-holder-s-c7b2ad-cut-d25a01.webp"
    },
    {
     "size": "XS",
@@ -561,15 +561,15 @@ window.AAM_PRODUCTS = [
     "ph": 10,
     "packWeight": 1020,
     "volume": 0.392,
-    "img": "assets/products/multi-tealight-holder-xs-831847-cut.webp"
+    "img": "assets/products/multi-tealight-holder-xs-831847-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/multi-tealight-holder-l-9762ef-cut.webp",
+   "assets/products/multi-tealight-holder-l-9762ef-cut-d25a01.webp",
    "assets/products/multi-tealight-holder.webp",
-   "assets/products/multi-tealight-holder-m-c9afbc-cut.webp",
-   "assets/products/multi-tealight-holder-s-c7b2ad-cut.webp",
-   "assets/products/multi-tealight-holder-xs-831847-cut.webp"
+   "assets/products/multi-tealight-holder-m-c9afbc-cut-d25a01.webp",
+   "assets/products/multi-tealight-holder-s-c7b2ad-cut-d25a01.webp",
+   "assets/products/multi-tealight-holder-xs-831847-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -583,7 +583,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-tealight-holder-heart-l-7c5810-cut.webp",
+  "img": "assets/products/white-selenite-tealight-holder-heart-l-7c5810-cut-d25a01.webp",
   "ref": "SWT7764",
   "sizes": "L · M · S",
   "description": "A thick heart with one tealight in the middle, polished smooth on all sides.",
@@ -600,7 +600,7 @@ window.AAM_PRODUCTS = [
     "ph": 7,
     "packWeight": 770,
     "volume": 0.1848,
-    "img": "assets/products/white-selenite-tealight-holder-heart-l-7c5810-cut.webp"
+    "img": "assets/products/white-selenite-tealight-holder-heart-l-7c5810-cut-d25a01.webp"
    },
    {
     "size": "M",
@@ -614,7 +614,7 @@ window.AAM_PRODUCTS = [
     "ph": 7,
     "packWeight": 815,
     "volume": 0.1848,
-    "img": "assets/products/white-selenite-tealight-holder-heart-m-462d6b-cut.webp"
+    "img": "assets/products/white-selenite-tealight-holder-heart-m-462d6b-cut-d25a01.webp"
    },
    {
     "size": "S",
@@ -628,13 +628,13 @@ window.AAM_PRODUCTS = [
     "ph": 7,
     "packWeight": 590,
     "volume": 0.1848,
-    "img": "assets/products/white-selenite-tealight-holder-heart-s-2a9e31-cut.webp"
+    "img": "assets/products/white-selenite-tealight-holder-heart-s-2a9e31-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-tealight-holder-heart-l-7c5810-cut.webp",
-   "assets/products/white-selenite-tealight-holder-heart-m-462d6b-cut.webp",
-   "assets/products/white-selenite-tealight-holder-heart-s-2a9e31-cut.webp"
+   "assets/products/white-selenite-tealight-holder-heart-l-7c5810-cut-d25a01.webp",
+   "assets/products/white-selenite-tealight-holder-heart-m-462d6b-cut-d25a01.webp",
+   "assets/products/white-selenite-tealight-holder-heart-s-2a9e31-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -648,7 +648,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-spiky-side-tealight-holder-s-9964d1-cut.webp",
+  "img": "assets/products/white-selenite-spiky-side-tealight-holder-s-9964d1-cut-d25a01.webp",
   "ref": "SWO7970",
   "sizes": "L · S",
   "description": "Cut across the grain so the sides stay jagged, with a smooth well for the candle.",
@@ -665,7 +665,7 @@ window.AAM_PRODUCTS = [
     "ph": 16,
     "packWeight": 2380,
     "volume": 1.0944,
-    "img": "assets/products/white-selenite-spiky-side-tealight-holder-s-9964d1-cut.webp"
+    "img": "assets/products/white-selenite-spiky-side-tealight-holder-s-9964d1-cut-d25a01.webp"
    },
    {
     "size": "S",
@@ -679,11 +679,11 @@ window.AAM_PRODUCTS = [
     "ph": 12,
     "packWeight": 1980,
     "volume": 1744.2816,
-    "img": "assets/products/white-selenite-spiky-side-tealight-holder-s-9964d1-cut.webp"
+    "img": "assets/products/white-selenite-spiky-side-tealight-holder-s-9964d1-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-spiky-side-tealight-holder-s-9964d1-cut.webp"
+   "assets/products/white-selenite-spiky-side-tealight-holder-s-9964d1-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -697,7 +697,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-rough-tealight-holder-s-713ee6-cut.webp",
+  "img": "assets/products/white-selenite-rough-tealight-holder-s-713ee6-cut-d25a01.webp",
   "ref": "SWO7951",
   "sizes": "S",
   "description": "An untrimmed piece of honey-coloured stone with a single candle well. Shape and colour differ on every piece.",
@@ -714,11 +714,11 @@ window.AAM_PRODUCTS = [
     "ph": 10,
     "packWeight": 650,
     "volume": 1.824,
-    "img": "assets/products/white-selenite-rough-tealight-holder-s-713ee6-cut.webp"
+    "img": "assets/products/white-selenite-rough-tealight-holder-s-713ee6-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-rough-tealight-holder-s-713ee6-cut.webp"
+   "assets/products/white-selenite-rough-tealight-holder-s-713ee6-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -732,7 +732,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-rough-double-tealight-holder-l-d6fd32-cut.webp",
+  "img": "assets/products/white-selenite-rough-double-tealight-holder-l-d6fd32-cut-d25a01.webp",
   "ref": "SWO7952",
   "sizes": "L",
   "description": "A natural slab with its crust left on and two candle wells drilled into the top.",
@@ -749,11 +749,11 @@ window.AAM_PRODUCTS = [
     "ph": 9,
     "packWeight": 1762,
     "volume": 0.3524,
-    "img": "assets/products/white-selenite-rough-double-tealight-holder-l-d6fd32-cut.webp"
+    "img": "assets/products/white-selenite-rough-double-tealight-holder-l-d6fd32-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-rough-double-tealight-holder-l-d6fd32-cut.webp"
+   "assets/products/white-selenite-rough-double-tealight-holder-l-d6fd32-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -767,7 +767,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-ying-yang-tealight-holder-m-760a05-cut.webp",
+  "img": "assets/products/white-selenite-ying-yang-tealight-holder-m-760a05-cut-d25a01.webp",
   "ref": "SW5368",
   "sizes": "M",
   "description": "Two stones, one white and one orange, cut to fit together. Each half holds a tealight.",
@@ -784,11 +784,11 @@ window.AAM_PRODUCTS = [
     "ph": 45416,
     "packWeight": 493,
     "volume": 1198.9824,
-    "img": "assets/products/white-selenite-ying-yang-tealight-holder-m-760a05-cut.webp"
+    "img": "assets/products/white-selenite-ying-yang-tealight-holder-m-760a05-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-ying-yang-tealight-holder-m-760a05-cut.webp"
+   "assets/products/white-selenite-ying-yang-tealight-holder-m-760a05-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -802,7 +802,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-tealight-holder-iceberg-l-7cb2ce-cut.webp",
+  "img": "assets/products/white-selenite-tealight-holder-iceberg-l-7cb2ce-cut-d25a01.webp",
   "ref": "SWT7991",
   "sizes": "L",
   "description": "A tall raw block that keeps the broken faces of the stone, 16 cm high and 3 kg.",
@@ -819,11 +819,11 @@ window.AAM_PRODUCTS = [
     "ph": 18,
     "packWeight": 3010,
     "volume": 0.7488,
-    "img": "assets/products/white-selenite-tealight-holder-iceberg-l-7cb2ce-cut.webp"
+    "img": "assets/products/white-selenite-tealight-holder-iceberg-l-7cb2ce-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-tealight-holder-iceberg-l-7cb2ce-cut.webp"
+   "assets/products/white-selenite-tealight-holder-iceberg-l-7cb2ce-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -837,7 +837,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-tealight-holder-glow-cluster-m-0bf65a-cut.webp",
+  "img": "assets/products/white-selenite-tealight-holder-glow-cluster-m-0bf65a-cut-d25a01.webp",
   "ref": "SWT5369",
   "sizes": "M",
   "description": "A low, wide drum with natural ledges left around the base.",
@@ -854,11 +854,11 @@ window.AAM_PRODUCTS = [
     "ph": 6,
     "packWeight": 1405,
     "volume": 0.1728,
-    "img": "assets/products/white-selenite-tealight-holder-glow-cluster-m-0bf65a-cut.webp"
+    "img": "assets/products/white-selenite-tealight-holder-glow-cluster-m-0bf65a-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-tealight-holder-glow-cluster-m-0bf65a-cut.webp"
+   "assets/products/white-selenite-tealight-holder-glow-cluster-m-0bf65a-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -872,7 +872,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-double-natural-tealight-holder-m-a3ea7e-cut.webp",
+  "img": "assets/products/white-double-natural-tealight-holder-m-a3ea7e-cut-d25a01.webp",
   "ref": "SW7536",
   "sizes": "M",
   "description": "A rough-split block with two candle wells, raw on the sides and flat underneath.",
@@ -889,11 +889,11 @@ window.AAM_PRODUCTS = [
     "ph": 8,
     "packWeight": 2350,
     "volume": 0.384,
-    "img": "assets/products/white-double-natural-tealight-holder-m-a3ea7e-cut.webp"
+    "img": "assets/products/white-double-natural-tealight-holder-m-a3ea7e-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-double-natural-tealight-holder-m-a3ea7e-cut.webp"
+   "assets/products/white-double-natural-tealight-holder-m-a3ea7e-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -907,7 +907,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-cristal-lcicle-tealight-holder-square-m-eb4623-cut.webp",
+  "img": "assets/products/white-selenite-cristal-lcicle-tealight-holder-square-m-eb4623-cut-d25a01.webp",
   "ref": "SW7338",
   "sizes": "M · S",
   "description": "Clear, straight splinters set around a square candle well.",
@@ -924,7 +924,7 @@ window.AAM_PRODUCTS = [
     "ph": 12,
     "packWeight": 1190,
     "volume": 0.3744,
-    "img": "assets/products/white-selenite-cristal-lcicle-tealight-holder-square-m-eb4623-cut.webp"
+    "img": "assets/products/white-selenite-cristal-lcicle-tealight-holder-square-m-eb4623-cut-d25a01.webp"
    },
    {
     "size": "S",
@@ -938,12 +938,12 @@ window.AAM_PRODUCTS = [
     "ph": 12,
     "packWeight": 965,
     "volume": 0.3744,
-    "img": "assets/products/white-selenite-cristal-lcicle-tealight-holder-square-s-6830f8-cut.webp"
+    "img": "assets/products/white-selenite-cristal-lcicle-tealight-holder-square-s-6830f8-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-cristal-lcicle-tealight-holder-square-m-eb4623-cut.webp",
-   "assets/products/white-selenite-cristal-lcicle-tealight-holder-square-s-6830f8-cut.webp"
+   "assets/products/white-selenite-cristal-lcicle-tealight-holder-square-m-eb4623-cut-d25a01.webp",
+   "assets/products/white-selenite-cristal-lcicle-tealight-holder-square-s-6830f8-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -957,7 +957,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-cristal-lcicle-tealight-holder-round-m-729b8c-cut.webp",
+  "img": "assets/products/white-selenite-cristal-lcicle-tealight-holder-round-m-729b8c-cut-d25a01.webp",
   "ref": "SW7310",
   "sizes": "M",
   "description": "Clear splinters in two rows around the candle, open at the top so the flame shows through.",
@@ -974,11 +974,11 @@ window.AAM_PRODUCTS = [
     "ph": 15,
     "packWeight": 1110,
     "volume": 0.675,
-    "img": "assets/products/white-selenite-cristal-lcicle-tealight-holder-round-m-729b8c-cut.webp"
+    "img": "assets/products/white-selenite-cristal-lcicle-tealight-holder-round-m-729b8c-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-cristal-lcicle-tealight-holder-round-m-729b8c-cut.webp"
+   "assets/products/white-selenite-cristal-lcicle-tealight-holder-round-m-729b8c-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -992,7 +992,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/tealight-holder-natural-round-l-5df6d9-cut.webp",
+  "img": "assets/products/tealight-holder-natural-round-l-5df6d9-cut-d25a01.webp",
   "ref": "SW7516",
   "sizes": "L · M",
   "description": "A simple round column with its natural outline kept. Available tall or low.",
@@ -1009,7 +1009,7 @@ window.AAM_PRODUCTS = [
     "ph": 18,
     "packWeight": 1700,
     "volume": 0.36,
-    "img": "assets/products/tealight-holder-natural-round-l-5df6d9-cut.webp"
+    "img": "assets/products/tealight-holder-natural-round-l-5df6d9-cut-d25a01.webp"
    },
    {
     "size": "L",
@@ -1023,7 +1023,7 @@ window.AAM_PRODUCTS = [
     "ph": 10,
     "packWeight": 980,
     "volume": 0.22,
-    "img": "assets/products/tealight-holder-natural-round-l-0383a3-cut.webp"
+    "img": "assets/products/tealight-holder-natural-round-l-0383a3-cut-d25a01.webp"
    },
    {
     "size": "M",
@@ -1037,13 +1037,13 @@ window.AAM_PRODUCTS = [
     "ph": 12,
     "packWeight": 1065,
     "volume": 0.3744,
-    "img": "assets/products/tealight-holder-natural-round-m-048717-cut.webp"
+    "img": "assets/products/tealight-holder-natural-round-m-048717-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/tealight-holder-natural-round-l-5df6d9-cut.webp",
-   "assets/products/tealight-holder-natural-round-l-0383a3-cut.webp",
-   "assets/products/tealight-holder-natural-round-m-048717-cut.webp"
+   "assets/products/tealight-holder-natural-round-l-5df6d9-cut-d25a01.webp",
+   "assets/products/tealight-holder-natural-round-l-0383a3-cut-d25a01.webp",
+   "assets/products/tealight-holder-natural-round-m-048717-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -1057,7 +1057,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-hurricane-cooper-base-l-9e9804-cut.webp",
+  "img": "assets/products/white-selenite-hurricane-cooper-base-l-9e9804-cut-d25a01.webp",
   "ref": "SW7148",
   "sizes": "L",
   "description": "A 20 cm hurricane standing on a slim metal base. At over 10 kg it stays where you put it.",
@@ -1074,11 +1074,11 @@ window.AAM_PRODUCTS = [
     "ph": 23,
     "packWeight": 10500,
     "volume": 2.4334,
-    "img": "assets/products/white-selenite-hurricane-cooper-base-l-9e9804-cut.webp"
+    "img": "assets/products/white-selenite-hurricane-cooper-base-l-9e9804-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-hurricane-cooper-base-l-9e9804-cut.webp"
+   "assets/products/white-selenite-hurricane-cooper-base-l-9e9804-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -1092,7 +1092,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-thl-layered-s-30c032-cut.webp",
+  "img": "assets/products/white-selenite-thl-layered-s-30c032-cut-d25a01.webp",
   "sizes": "S",
   "description": "Stacked natural layers taper towards the candle at the top.",
   "variants": [
@@ -1108,11 +1108,11 @@ window.AAM_PRODUCTS = [
     "ph": 10,
     "packWeight": 720,
     "volume": 0.2,
-    "img": "assets/products/white-selenite-thl-layered-s-30c032-cut.webp"
+    "img": "assets/products/white-selenite-thl-layered-s-30c032-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-thl-layered-s-30c032-cut.webp"
+   "assets/products/white-selenite-thl-layered-s-30c032-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -1126,7 +1126,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-rough-thl-m-0d2741-cut.webp",
+  "img": "assets/products/white-selenite-rough-thl-m-0d2741-cut-d25a01.webp",
   "sizes": "M",
   "description": "A flat, water-clear slab with two shallow wells and an irregular edge.",
   "variants": [
@@ -1142,11 +1142,11 @@ window.AAM_PRODUCTS = [
     "ph": 10,
     "packWeight": 2125,
     "volume": 0.72,
-    "img": "assets/products/white-selenite-rough-thl-m-0d2741-cut.webp"
+    "img": "assets/products/white-selenite-rough-thl-m-0d2741-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-rough-thl-m-0d2741-cut.webp"
+   "assets/products/white-selenite-rough-thl-m-0d2741-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -1160,7 +1160,7 @@ window.AAM_PRODUCTS = [
   "family": "light",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-huriccane-l-6d4c56-cut.webp",
+  "img": "assets/products/white-selenite-huriccane-l-6d4c56-cut-d25a01.webp",
   "ref": "SWO1001",
   "sizes": "L · S",
   "description": "A large open hurricane with a stepped, icicle-cut rim.",
@@ -1178,7 +1178,7 @@ window.AAM_PRODUCTS = [
     "ph": 23,
     "packWeight": 8331,
     "volume": 2.4334,
-    "img": "assets/products/white-selenite-huriccane-l-6d4c56-cut.webp"
+    "img": "assets/products/white-selenite-huriccane-l-6d4c56-cut-d25a01.webp"
    },
    {
     "size": "S",
@@ -1192,11 +1192,11 @@ window.AAM_PRODUCTS = [
     "ph": 15,
     "packWeight": 5120,
     "volume": 0.675,
-    "img": "assets/products/white-selenite-huriccane-l-6d4c56-cut.webp"
+    "img": "assets/products/white-selenite-huriccane-l-6d4c56-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-huriccane-l-6d4c56-cut.webp"
+   "assets/products/white-selenite-huriccane-l-6d4c56-cut-d25a01.webp"
   ],
   "retailCat": "Lamps & Lighting",
   "retailSub": "Tealight & candle holder",
@@ -1210,7 +1210,7 @@ window.AAM_PRODUCTS = [
   "family": "bowls",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-bath-bowl-with-lid-l-8208f9-cut.webp",
+  "img": "assets/products/white-selenite-bath-bowl-with-lid-l-8208f9-cut-d25a01.webp",
   "ref": "SWB5306",
   "sizes": "L · M · S",
   "description": "A polished bowl with a fitted lid, for cotton, jewellery or anything that likes to stay dry.",
@@ -1227,7 +1227,7 @@ window.AAM_PRODUCTS = [
     "ph": 17,
     "packWeight": 1855,
     "volume": 0.765,
-    "img": "assets/products/white-selenite-bath-bowl-with-lid-l-8208f9-cut.webp"
+    "img": "assets/products/white-selenite-bath-bowl-with-lid-l-8208f9-cut-d25a01.webp"
    },
    {
     "size": "M",
@@ -1241,7 +1241,7 @@ window.AAM_PRODUCTS = [
     "ph": 17,
     "packWeight": 1855,
     "volume": 0.765,
-    "img": "assets/products/white-selenite-bath-bowl-with-lid-m-a28ec5-cut.webp"
+    "img": "assets/products/white-selenite-bath-bowl-with-lid-m-a28ec5-cut-d25a01.webp"
    },
    {
     "size": "S",
@@ -1255,14 +1255,14 @@ window.AAM_PRODUCTS = [
     "ph": 14,
     "packWeight": 1315,
     "volume": 0.7168,
-    "img": "assets/products/white-selenite-bath-bowl-with-lid-s-13f37a-cut.webp"
+    "img": "assets/products/white-selenite-bath-bowl-with-lid-s-13f37a-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-bath-bowl-with-lid-l-8208f9-cut.webp",
+   "assets/products/white-selenite-bath-bowl-with-lid-l-8208f9-cut-d25a01.webp",
    "assets/products/white-selenite-bath-bowl-with-lid.webp",
-   "assets/products/white-selenite-bath-bowl-with-lid-m-a28ec5-cut.webp",
-   "assets/products/white-selenite-bath-bowl-with-lid-s-13f37a-cut.webp"
+   "assets/products/white-selenite-bath-bowl-with-lid-m-a28ec5-cut-d25a01.webp",
+   "assets/products/white-selenite-bath-bowl-with-lid-s-13f37a-cut-d25a01.webp"
   ],
   "retailCat": "Home decor",
   "retailSub": "Organization",
@@ -1276,7 +1276,7 @@ window.AAM_PRODUCTS = [
   "family": "bowls",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-heart-bowl-l-44aeac-cut.webp",
+  "img": "assets/products/white-selenite-heart-bowl-l-44aeac-cut-d25a01.webp",
   "ref": "SWB5382",
   "sizes": "L · M · S",
   "description": "A shallow heart-shaped bowl, hollowed and polished until the light comes through the base.",
@@ -1293,7 +1293,7 @@ window.AAM_PRODUCTS = [
     "ph": 5,
     "packWeight": 665,
     "volume": 0.196,
-    "img": "assets/products/white-selenite-heart-bowl-l-44aeac-cut.webp"
+    "img": "assets/products/white-selenite-heart-bowl-l-44aeac-cut-d25a01.webp"
    },
    {
     "size": "M",
@@ -1307,7 +1307,7 @@ window.AAM_PRODUCTS = [
     "ph": 5,
     "packWeight": 540,
     "volume": 0.144,
-    "img": "assets/products/white-selenite-heart-bowl-m-8c3749-cut.webp"
+    "img": "assets/products/white-selenite-heart-bowl-m-8c3749-cut-d25a01.webp"
    },
    {
     "size": "S",
@@ -1321,13 +1321,13 @@ window.AAM_PRODUCTS = [
     "ph": 7,
     "packWeight": 265,
     "volume": 0.154,
-    "img": "assets/products/white-selenite-heart-bowl-s-53eabb-cut.webp"
+    "img": "assets/products/white-selenite-heart-bowl-s-53eabb-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-heart-bowl-l-44aeac-cut.webp",
-   "assets/products/white-selenite-heart-bowl-m-8c3749-cut.webp",
-   "assets/products/white-selenite-heart-bowl-s-53eabb-cut.webp"
+   "assets/products/white-selenite-heart-bowl-l-44aeac-cut-d25a01.webp",
+   "assets/products/white-selenite-heart-bowl-m-8c3749-cut-d25a01.webp",
+   "assets/products/white-selenite-heart-bowl-s-53eabb-cut-d25a01.webp"
   ],
   "retailCat": "Kitchen Accessories",
   "retailSub": "Kitchen Accessories",
@@ -1341,7 +1341,7 @@ window.AAM_PRODUCTS = [
   "family": "bowls",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-simple-leaf-bowl-l-6b7626-cut.webp",
+  "img": "assets/products/white-selenite-simple-leaf-bowl-l-6b7626-cut-d25a01.webp",
   "ref": "SW5355",
   "sizes": "L · ST",
   "description": "A small leaf-shaped dish for rings, earrings and keys.",
@@ -1358,7 +1358,7 @@ window.AAM_PRODUCTS = [
     "ph": 5,
     "packWeight": 250,
     "volume": 0.117,
-    "img": "assets/products/white-selenite-simple-leaf-bowl-l-6b7626-cut.webp"
+    "img": "assets/products/white-selenite-simple-leaf-bowl-l-6b7626-cut-d25a01.webp"
    },
    {
     "size": "ST",
@@ -1369,7 +1369,7 @@ window.AAM_PRODUCTS = [
    }
   ],
   "images": [
-   "assets/products/white-selenite-simple-leaf-bowl-l-6b7626-cut.webp",
+   "assets/products/white-selenite-simple-leaf-bowl-l-6b7626-cut-d25a01.webp",
    "assets/products/white-selenite-simple-leaf-bowl.webp"
   ],
   "retailCat": "Kitchen Accessories",
@@ -1384,7 +1384,7 @@ window.AAM_PRODUCTS = [
   "family": "bowls",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-sinuate-leaf-bowl-l-f387b8-cut.webp",
+  "img": "assets/products/white-selenite-sinuate-leaf-bowl-l-f387b8-cut-d25a01.webp",
   "ref": "SW5356",
   "sizes": "L",
   "description": "A leaf dish with a scalloped edge and a carved centre vein.",
@@ -1401,11 +1401,11 @@ window.AAM_PRODUCTS = [
     "ph": 5,
     "packWeight": 250,
     "volume": 0.117,
-    "img": "assets/products/white-selenite-sinuate-leaf-bowl-l-f387b8-cut.webp"
+    "img": "assets/products/white-selenite-sinuate-leaf-bowl-l-f387b8-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-sinuate-leaf-bowl-l-f387b8-cut.webp"
+   "assets/products/white-selenite-sinuate-leaf-bowl-l-f387b8-cut-d25a01.webp"
   ],
   "retailCat": "Kitchen Accessories",
   "retailSub": "Kitchen Accessories",
@@ -1419,7 +1419,7 @@ window.AAM_PRODUCTS = [
   "family": "bowls",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/selenite-square-tray-medium-m-f2d8fa-cut.webp",
+  "img": "assets/products/selenite-square-tray-medium-m-f2d8fa-cut-d25a01.webp",
   "ref": "SW5352",
   "sizes": "M",
   "description": "A solid square tray with sloping sides and a flat, polished rim.",
@@ -1436,11 +1436,11 @@ window.AAM_PRODUCTS = [
     "ph": 8,
     "packWeight": 1830,
     "volume": 0.408,
-    "img": "assets/products/selenite-square-tray-medium-m-f2d8fa-cut.webp"
+    "img": "assets/products/selenite-square-tray-medium-m-f2d8fa-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/selenite-square-tray-medium-m-f2d8fa-cut.webp"
+   "assets/products/selenite-square-tray-medium-m-f2d8fa-cut-d25a01.webp"
   ],
   "retailCat": "Kitchen Accessories",
   "retailSub": "Kitchen Accessories",
@@ -1454,7 +1454,7 @@ window.AAM_PRODUCTS = [
   "family": "bowls",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-tray-boat-l-c56d07-cut.webp",
+  "img": "assets/products/white-selenite-tray-boat-l-c56d07-cut-d25a01.webp",
   "sizes": "L · S",
   "description": "A long oval tray with raised sides, shaped like the hull of a small boat.",
   "variants": [
@@ -1470,7 +1470,7 @@ window.AAM_PRODUCTS = [
     "ph": 8,
     "packWeight": 460,
     "volume": 0.36,
-    "img": "assets/products/white-selenite-tray-boat-l-c56d07-cut.webp"
+    "img": "assets/products/white-selenite-tray-boat-l-c56d07-cut-d25a01.webp"
    },
    {
     "size": "S",
@@ -1484,12 +1484,12 @@ window.AAM_PRODUCTS = [
     "ph": 7,
     "packWeight": 235,
     "volume": 0.1848,
-    "img": "assets/products/white-selenite-tray-boat-s-8f0fe5-cut.webp"
+    "img": "assets/products/white-selenite-tray-boat-s-8f0fe5-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-tray-boat-l-c56d07-cut.webp",
-   "assets/products/white-selenite-tray-boat-s-8f0fe5-cut.webp"
+   "assets/products/white-selenite-tray-boat-l-c56d07-cut-d25a01.webp",
+   "assets/products/white-selenite-tray-boat-s-8f0fe5-cut-d25a01.webp"
   ],
   "retailCat": "Kitchen Accessories",
   "retailSub": "Kitchen Accessories",
@@ -1503,7 +1503,7 @@ window.AAM_PRODUCTS = [
   "family": "bowls",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-tray-glacier-m-dc4923-cut.webp",
+  "img": "assets/products/white-selenite-tray-glacier-m-dc4923-cut-d25a01.webp",
   "sizes": "M",
   "description": "A rectangular dish with wide faceted sides and a rough-worked centre.",
   "variants": [
@@ -1519,11 +1519,11 @@ window.AAM_PRODUCTS = [
     "ph": 5,
     "packWeight": 785,
     "volume": 0.198,
-    "img": "assets/products/white-selenite-tray-glacier-m-dc4923-cut.webp"
+    "img": "assets/products/white-selenite-tray-glacier-m-dc4923-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-tray-glacier-m-dc4923-cut.webp"
+   "assets/products/white-selenite-tray-glacier-m-dc4923-cut-d25a01.webp"
   ],
   "retailCat": "Kitchen Accessories",
   "retailSub": "Kitchen Accessories",
@@ -1556,7 +1556,7 @@ window.AAM_PRODUCTS = [
   "family": "lamps",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-ball-l-l-92ebe1-cut.webp",
+  "img": "assets/products/white-selenite-ball-l-l-92ebe1-cut-d25a01.webp",
   "ref": "SWO5651",
   "sizes": "L · M · S",
   "description": "A polished sphere on a turned wooden stand. Turn it and a band of light moves across the stone.",
@@ -1568,7 +1568,7 @@ window.AAM_PRODUCTS = [
     "l": 6,
     "w": 6,
     "h": 6,
-    "img": "assets/products/white-selenite-ball-l-l-92ebe1-cut.webp"
+    "img": "assets/products/white-selenite-ball-l-l-92ebe1-cut-d25a01.webp"
    },
    {
     "size": "M",
@@ -1577,7 +1577,7 @@ window.AAM_PRODUCTS = [
     "l": 8,
     "w": 8,
     "h": 8,
-    "img": "assets/products/white-selenite-ball-l-l-92ebe1-cut.webp"
+    "img": "assets/products/white-selenite-ball-l-l-92ebe1-cut-d25a01.webp"
    },
    {
     "size": "S",
@@ -1586,11 +1586,11 @@ window.AAM_PRODUCTS = [
     "l": 10,
     "w": 10,
     "h": 10,
-    "img": "assets/products/white-selenite-ball-l-l-92ebe1-cut.webp"
+    "img": "assets/products/white-selenite-ball-l-l-92ebe1-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-ball-l-l-92ebe1-cut.webp"
+   "assets/products/white-selenite-ball-l-l-92ebe1-cut-d25a01.webp"
   ],
   "retailCat": "Home decor",
   "retailSub": "Decorative Accessories",
@@ -1604,7 +1604,7 @@ window.AAM_PRODUCTS = [
   "family": "lamps",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-egg-s-c7a294-cut.webp",
+  "img": "assets/products/white-selenite-egg-s-c7a294-cut-d25a01.webp",
   "ref": "SWO5613",
   "sizes": "L · M · S",
   "description": "A polished egg on its own small wooden stand.",
@@ -1616,7 +1616,7 @@ window.AAM_PRODUCTS = [
     "l": 6,
     "w": 6,
     "h": 9,
-    "img": "assets/products/white-selenite-egg-s-c7a294-cut.webp"
+    "img": "assets/products/white-selenite-egg-s-c7a294-cut-d25a01.webp"
    },
    {
     "size": "M",
@@ -1624,7 +1624,7 @@ window.AAM_PRODUCTS = [
     "l": 5,
     "w": 5,
     "h": 8,
-    "img": "assets/products/white-selenite-egg-s-c7a294-cut.webp"
+    "img": "assets/products/white-selenite-egg-s-c7a294-cut-d25a01.webp"
    },
    {
     "size": "S",
@@ -1632,11 +1632,11 @@ window.AAM_PRODUCTS = [
     "l": 4,
     "w": 4,
     "h": 6,
-    "img": "assets/products/white-selenite-egg-s-c7a294-cut.webp"
+    "img": "assets/products/white-selenite-egg-s-c7a294-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-egg-s-c7a294-cut.webp"
+   "assets/products/white-selenite-egg-s-c7a294-cut-d25a01.webp"
   ],
   "retailCat": "Home decor",
   "retailSub": "Decorative Accessories",
@@ -1650,7 +1650,7 @@ window.AAM_PRODUCTS = [
   "family": "lamps",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-obelisk-l-bf5046-cut.webp",
+  "img": "assets/products/white-selenite-obelisk-l-bf5046-cut-d25a01.webp",
   "ref": "SW5370",
   "sizes": "L · S · ST",
   "description": "A four-sided column cut to a point, polished on every face.",
@@ -1667,7 +1667,7 @@ window.AAM_PRODUCTS = [
     "ph": 21,
     "packWeight": 495,
     "volume": 0.2058,
-    "img": "assets/products/white-selenite-obelisk-l-bf5046-cut.webp"
+    "img": "assets/products/white-selenite-obelisk-l-bf5046-cut-d25a01.webp"
    },
    {
     "size": "S",
@@ -1681,7 +1681,7 @@ window.AAM_PRODUCTS = [
     "ph": 10,
     "packWeight": 152,
     "volume": 0.072,
-    "img": "assets/products/white-selenite-obelisk-s-4a9cd3-cut.webp"
+    "img": "assets/products/white-selenite-obelisk-s-4a9cd3-cut-d25a01.webp"
    },
    {
     "size": "ST",
@@ -1692,8 +1692,8 @@ window.AAM_PRODUCTS = [
    }
   ],
   "images": [
-   "assets/products/white-selenite-obelisk-l-bf5046-cut.webp",
-   "assets/products/white-selenite-obelisk-s-4a9cd3-cut.webp"
+   "assets/products/white-selenite-obelisk-l-bf5046-cut-d25a01.webp",
+   "assets/products/white-selenite-obelisk-s-4a9cd3-cut-d25a01.webp"
   ],
   "retailCat": "Home decor",
   "retailSub": "Decorative Accessories",
@@ -1707,7 +1707,7 @@ window.AAM_PRODUCTS = [
   "family": "lamps",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenit-pyramid-l-a494d6-cut.webp",
+  "img": "assets/products/white-selenit-pyramid-l-a494d6-cut-d25a01.webp",
   "ref": "SWO7971",
   "sizes": "L · M · S",
   "description": "A solid, smooth-sided pyramid with the bands of the stone visible in each face.",
@@ -1724,7 +1724,7 @@ window.AAM_PRODUCTS = [
     "ph": 10,
     "packWeight": 870,
     "volume": 0.2,
-    "img": "assets/products/white-selenit-pyramid-l-a494d6-cut.webp"
+    "img": "assets/products/white-selenit-pyramid-l-a494d6-cut-d25a01.webp"
    },
    {
     "size": "M",
@@ -1738,7 +1738,7 @@ window.AAM_PRODUCTS = [
     "ph": 10,
     "packWeight": 750,
     "volume": 0.2,
-    "img": "assets/products/white-selenit-pyramid-l-a494d6-cut.webp"
+    "img": "assets/products/white-selenit-pyramid-l-a494d6-cut-d25a01.webp"
    },
    {
     "size": "S",
@@ -1752,11 +1752,11 @@ window.AAM_PRODUCTS = [
     "ph": 8,
     "packWeight": 160,
     "volume": 0.1024,
-    "img": "assets/products/white-selenit-pyramid-l-a494d6-cut.webp"
+    "img": "assets/products/white-selenit-pyramid-l-a494d6-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenit-pyramid-l-a494d6-cut.webp"
+   "assets/products/white-selenit-pyramid-l-a494d6-cut-d25a01.webp"
   ],
   "retailCat": "Home decor",
   "retailSub": "Decorative Accessories",
@@ -1770,7 +1770,7 @@ window.AAM_PRODUCTS = [
   "family": "objects",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-cluster-bookend-m-82d41a-cut.webp",
+  "img": "assets/products/white-selenite-cluster-bookend-m-82d41a-cut-d25a01.webp",
   "ref": "SW4623",
   "sizes": "M",
   "description": "Stepped selenite columns that hold up a row of books.",
@@ -1787,11 +1787,11 @@ window.AAM_PRODUCTS = [
     "ph": 19,
     "packWeight": 1900,
     "volume": 0.3524,
-    "img": "assets/products/white-selenite-cluster-bookend-m-82d41a-cut.webp"
+    "img": "assets/products/white-selenite-cluster-bookend-m-82d41a-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-cluster-bookend-m-82d41a-cut.webp",
+   "assets/products/white-selenite-cluster-bookend-m-82d41a-cut-d25a01.webp",
    "assets/products/white-selenite-cluster-bookend.webp"
   ],
   "retailCat": "Home decor",
@@ -1806,7 +1806,7 @@ window.AAM_PRODUCTS = [
   "family": "objects",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-iceberg-bookend-marble-stand-m-2c8a00-cut.webp",
+  "img": "assets/products/white-selenite-iceberg-bookend-marble-stand-m-2c8a00-cut-d25a01.webp",
   "ref": "SWB4610",
   "sizes": "M",
   "description": "Raw selenite blocks fixed to dark veined marble feet.",
@@ -1823,11 +1823,11 @@ window.AAM_PRODUCTS = [
     "ph": 20,
     "packWeight": 2310,
     "volume": 2725.32,
-    "img": "assets/products/white-selenite-iceberg-bookend-marble-stand-m-2c8a00-cut.webp"
+    "img": "assets/products/white-selenite-iceberg-bookend-marble-stand-m-2c8a00-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-iceberg-bookend-marble-stand-m-2c8a00-cut.webp"
+   "assets/products/white-selenite-iceberg-bookend-marble-stand-m-2c8a00-cut-d25a01.webp"
   ],
   "retailCat": "Home decor",
   "retailSub": "Organization",
@@ -1841,7 +1841,7 @@ window.AAM_PRODUCTS = [
   "family": "objects",
   "finish": "Nectar selenite",
   "bg": "white",
-  "img": "assets/products/nectar-selenite-half-bookend-m-6508db-cut.webp",
+  "img": "assets/products/nectar-selenite-half-bookend-m-6508db-cut-d25a01.webp",
   "ref": "SW4683",
   "sizes": "M",
   "description": "Flat against the books on two sides, rough-cut along the curve.",
@@ -1858,11 +1858,11 @@ window.AAM_PRODUCTS = [
     "ph": 5,
     "packWeight": 1520,
     "volume": 0.289,
-    "img": "assets/products/nectar-selenite-half-bookend-m-6508db-cut.webp"
+    "img": "assets/products/nectar-selenite-half-bookend-m-6508db-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/nectar-selenite-half-bookend-m-6508db-cut.webp"
+   "assets/products/nectar-selenite-half-bookend-m-6508db-cut-d25a01.webp"
   ],
   "retailCat": "Home decor",
   "retailSub": "Organization",
@@ -1876,7 +1876,7 @@ window.AAM_PRODUCTS = [
   "family": "objects",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/selenite-iceberg-bookend-l-99c576-cut.webp",
+  "img": "assets/products/selenite-iceberg-bookend-l-99c576-cut-d25a01.webp",
   "ref": "SW4608",
   "sizes": "L",
   "description": "A single raw column of selenite with its natural crust.",
@@ -1893,11 +1893,11 @@ window.AAM_PRODUCTS = [
     "ph": 24,
     "packWeight": 4900,
     "volume": 0.9504,
-    "img": "assets/products/selenite-iceberg-bookend-l-99c576-cut.webp"
+    "img": "assets/products/selenite-iceberg-bookend-l-99c576-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/selenite-iceberg-bookend-l-99c576-cut.webp"
+   "assets/products/selenite-iceberg-bookend-l-99c576-cut-d25a01.webp"
   ],
   "retailCat": "Home decor",
   "retailSub": "Organization",
@@ -1911,7 +1911,7 @@ window.AAM_PRODUCTS = [
   "family": "objects",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-cloud-form-l-920064-cut.webp",
+  "img": "assets/products/white-selenite-cloud-form-l-920064-cut-d25a01.webp",
   "ref": "SW5358",
   "sizes": "L · S",
   "description": "A cloud cut from a flat slab, to stand on a shelf or a child's desk.",
@@ -1928,7 +1928,7 @@ window.AAM_PRODUCTS = [
     "ph": 3.5,
     "packWeight": 200,
     "volume": 0.0784,
-    "img": "assets/products/white-selenite-cloud-form-l-920064-cut.webp"
+    "img": "assets/products/white-selenite-cloud-form-l-920064-cut-d25a01.webp"
    },
    {
     "size": "S",
@@ -1942,13 +1942,13 @@ window.AAM_PRODUCTS = [
     "ph": 3,
     "packWeight": 100,
     "volume": 0.0342,
-    "img": "assets/products/white-selenite-cloud-form-s-d711be-cut.webp"
+    "img": "assets/products/white-selenite-cloud-form-s-d711be-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-cloud-form-l-920064-cut.webp",
+   "assets/products/white-selenite-cloud-form-l-920064-cut-d25a01.webp",
    "assets/products/white-selenite-cloud-form.webp",
-   "assets/products/white-selenite-cloud-form-s-d711be-cut.webp"
+   "assets/products/white-selenite-cloud-form-s-d711be-cut-d25a01.webp"
   ],
   "retailCat": "Home decor",
   "retailSub": "Decorative Accessories",
@@ -1962,7 +1962,7 @@ window.AAM_PRODUCTS = [
   "family": "objects",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-golden-coaster-m-de8954-cut.webp",
+  "img": "assets/products/white-selenite-golden-coaster-m-de8954-cut-d25a01.webp",
   "ref": "SW5360",
   "sizes": "M",
   "description": "A slice of selenite with a faceted gold edge.",
@@ -1979,11 +1979,11 @@ window.AAM_PRODUCTS = [
     "ph": 4,
     "packWeight": 300,
     "volume": 0.1152,
-    "img": "assets/products/white-selenite-golden-coaster-m-de8954-cut.webp"
+    "img": "assets/products/white-selenite-golden-coaster-m-de8954-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-golden-coaster-m-de8954-cut.webp"
+   "assets/products/white-selenite-golden-coaster-m-de8954-cut-d25a01.webp"
   ],
   "retailCat": "Kitchen Accessories",
   "retailSub": "Kitchen Accessories",
@@ -1997,7 +1997,7 @@ window.AAM_PRODUCTS = [
   "family": "objects",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-flower-plate-l-79f645-cut.webp",
+  "img": "assets/products/white-selenite-flower-plate-l-79f645-cut-d25a01.webp",
   "ref": "SW4609",
   "sizes": "L",
   "description": "A 15 cm plate engraved with interlaced circles.",
@@ -2014,11 +2014,11 @@ window.AAM_PRODUCTS = [
     "ph": 5,
     "packWeight": 765,
     "volume": 0.288,
-    "img": "assets/products/white-selenite-flower-plate-l-79f645-cut.webp"
+    "img": "assets/products/white-selenite-flower-plate-l-79f645-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-flower-plate-l-79f645-cut.webp"
+   "assets/products/white-selenite-flower-plate-l-79f645-cut-d25a01.webp"
   ],
   "retailCat": "Home decor",
   "retailSub": "Decorative Accessories",
@@ -2032,7 +2032,7 @@ window.AAM_PRODUCTS = [
   "family": "objects",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/selenite-square-frame-st-046d62-cut.webp",
+  "img": "assets/products/selenite-square-frame-st-046d62-cut-d25a01.webp",
   "ref": "SWO1003",
   "sizes": "ST",
   "description": "A frame built from small blocks of selenite, 30 cm on the long side.",
@@ -2049,11 +2049,11 @@ window.AAM_PRODUCTS = [
     "ph": 5,
     "packWeight": 1900,
     "volume": 0.891,
-    "img": "assets/products/selenite-square-frame-st-046d62-cut.webp"
+    "img": "assets/products/selenite-square-frame-st-046d62-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/selenite-square-frame-st-046d62-cut.webp"
+   "assets/products/selenite-square-frame-st-046d62-cut-d25a01.webp"
   ]
  },
  {
@@ -2062,7 +2062,7 @@ window.AAM_PRODUCTS = [
   "family": "objects",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-charging-plate-flower-of-life-xl-d65097-cut.webp",
+  "img": "assets/products/white-selenite-charging-plate-flower-of-life-xl-d65097-cut-d25a01.webp",
   "ref": "SW5361",
   "sizes": "XL",
   "description": "A flat round plate engraved with the flower of life pattern.",
@@ -2079,11 +2079,11 @@ window.AAM_PRODUCTS = [
     "ph": 5,
     "packWeight": 765,
     "volume": 0.288,
-    "img": "assets/products/white-selenite-charging-plate-flower-of-life-xl-d65097-cut.webp"
+    "img": "assets/products/white-selenite-charging-plate-flower-of-life-xl-d65097-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-charging-plate-flower-of-life-xl-d65097-cut.webp"
+   "assets/products/white-selenite-charging-plate-flower-of-life-xl-d65097-cut-d25a01.webp"
   ],
   "retailCat": "Home decor",
   "retailSub": "Decorative Accessories",
@@ -2097,7 +2097,7 @@ window.AAM_PRODUCTS = [
   "family": "objects",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-charging-plate-moon-pentacle-l-6795dd-cut.webp",
+  "img": "assets/products/white-selenite-charging-plate-moon-pentacle-l-6795dd-cut-d25a01.webp",
   "ref": "SW5362",
   "sizes": "L",
   "description": "A round plate engraved with a five-pointed star and crescent moons.",
@@ -2114,11 +2114,11 @@ window.AAM_PRODUCTS = [
     "ph": 8,
     "packWeight": 515,
     "volume": 0.3328,
-    "img": "assets/products/white-selenite-charging-plate-moon-pentacle-l-6795dd-cut.webp"
+    "img": "assets/products/white-selenite-charging-plate-moon-pentacle-l-6795dd-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-charging-plate-moon-pentacle-l-6795dd-cut.webp"
+   "assets/products/white-selenite-charging-plate-moon-pentacle-l-6795dd-cut-d25a01.webp"
   ],
   "retailCat": "Home decor",
   "retailSub": "Decorative Accessories",
@@ -2132,7 +2132,7 @@ window.AAM_PRODUCTS = [
   "family": "objects",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-charging-plate-half-moon-l-87251f-cut.webp",
+  "img": "assets/products/white-selenite-charging-plate-half-moon-l-87251f-cut-d25a01.webp",
   "ref": "SW5363",
   "sizes": "L",
   "description": "A smooth crescent-shaped plate.",
@@ -2149,11 +2149,11 @@ window.AAM_PRODUCTS = [
     "ph": 3,
     "packWeight": 180,
     "volume": 354.2916,
-    "img": "assets/products/white-selenite-charging-plate-half-moon-l-87251f-cut.webp"
+    "img": "assets/products/white-selenite-charging-plate-half-moon-l-87251f-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-charging-plate-half-moon-l-87251f-cut.webp"
+   "assets/products/white-selenite-charging-plate-half-moon-l-87251f-cut-d25a01.webp"
   ],
   "retailCat": "Home decor",
   "retailSub": "Decorative Accessories",
@@ -2167,7 +2167,7 @@ window.AAM_PRODUCTS = [
   "family": "objects",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-charging-plate-moon-phases-hexagon-xl-d3f288-cut.webp",
+  "img": "assets/products/white-selenite-charging-plate-moon-phases-hexagon-xl-d3f288-cut-d25a01.webp",
   "ref": "SW5364",
   "sizes": "XL",
   "description": "A six-sided plate with the phases of the moon engraved in a circle.",
@@ -2184,11 +2184,11 @@ window.AAM_PRODUCTS = [
     "ph": 3,
     "packWeight": 710,
     "volume": 0.1734,
-    "img": "assets/products/white-selenite-charging-plate-moon-phases-hexagon-xl-d3f288-cut.webp"
+    "img": "assets/products/white-selenite-charging-plate-moon-phases-hexagon-xl-d3f288-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-charging-plate-moon-phases-hexagon-xl-d3f288-cut.webp"
+   "assets/products/white-selenite-charging-plate-moon-phases-hexagon-xl-d3f288-cut-d25a01.webp"
   ],
   "retailCat": "Home decor",
   "retailSub": "Decorative Accessories",
@@ -2202,7 +2202,7 @@ window.AAM_PRODUCTS = [
   "family": "objects",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-charging-plate-moon-phases-l-0ef2c2-cut.webp",
+  "img": "assets/products/white-selenite-charging-plate-moon-phases-l-0ef2c2-cut-d25a01.webp",
   "ref": "SW5365",
   "sizes": "L",
   "description": "A round plate engraved with the phases of the moon around a geometric centre.",
@@ -2219,11 +2219,11 @@ window.AAM_PRODUCTS = [
     "ph": 8,
     "packWeight": 515,
     "volume": 0.3328,
-    "img": "assets/products/white-selenite-charging-plate-moon-phases-l-0ef2c2-cut.webp"
+    "img": "assets/products/white-selenite-charging-plate-moon-phases-l-0ef2c2-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-charging-plate-moon-phases-l-0ef2c2-cut.webp",
+   "assets/products/white-selenite-charging-plate-moon-phases-l-0ef2c2-cut-d25a01.webp",
    "assets/products/white-selenite-charging-plate-moon-phases.webp"
   ],
   "retailCat": "Home decor",
@@ -2238,7 +2238,7 @@ window.AAM_PRODUCTS = [
   "family": "objects",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-charging-plate-simple-triangle-m-6bb335-cut.webp",
+  "img": "assets/products/white-selenite-charging-plate-simple-triangle-m-6bb335-cut-d25a01.webp",
   "ref": "SW5366",
   "sizes": "M",
   "description": "A flat triangular plate, polished, with nothing engraved on it.",
@@ -2255,11 +2255,11 @@ window.AAM_PRODUCTS = [
     "ph": 3,
     "packWeight": 180,
     "volume": 327.0456,
-    "img": "assets/products/white-selenite-charging-plate-simple-triangle-m-6bb335-cut.webp"
+    "img": "assets/products/white-selenite-charging-plate-simple-triangle-m-6bb335-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-charging-plate-simple-triangle-m-6bb335-cut.webp"
+   "assets/products/white-selenite-charging-plate-simple-triangle-m-6bb335-cut-d25a01.webp"
   ],
   "retailCat": "Home decor",
   "retailSub": "Decorative Accessories",
@@ -2273,7 +2273,7 @@ window.AAM_PRODUCTS = [
   "family": "objects",
   "finish": "White selenite",
   "bg": "white",
-  "img": "assets/products/white-selenite-charging-plate-moon-phases-eye-m-248974-cut.webp",
+  "img": "assets/products/white-selenite-charging-plate-moon-phases-eye-m-248974-cut-d25a01.webp",
   "ref": "SW5367",
   "sizes": "M",
   "description": "A small eye-shaped plate with the phases of the moon lightly engraved.",
@@ -2290,11 +2290,11 @@ window.AAM_PRODUCTS = [
     "ph": 3,
     "packWeight": 170,
     "volume": 0.0576,
-    "img": "assets/products/white-selenite-charging-plate-moon-phases-eye-m-248974-cut.webp"
+    "img": "assets/products/white-selenite-charging-plate-moon-phases-eye-m-248974-cut-d25a01.webp"
    }
   ],
   "images": [
-   "assets/products/white-selenite-charging-plate-moon-phases-eye-m-248974-cut.webp"
+   "assets/products/white-selenite-charging-plate-moon-phases-eye-m-248974-cut-d25a01.webp"
   ],
   "retailCat": "Home decor",
   "retailSub": "Decorative Accessories",

@@ -19,7 +19,7 @@
   function saveJournal(msg) { return api("PUT", "/api/journal", journal).then(function (j) { journal = { posts: j.posts, authors: j.authors, categories: j.categories }; if (msg) toast(msg); return j; }).catch(function (e) { toast(e.message, true); throw e; }); }
 
   var cutLib = null;
-  function loadCut() { return cutLib || (cutLib = new Promise(function (ok, ko) { var s = document.createElement("script"); s.src = "../assets/js/cutout.js"; s.onload = ok; s.onerror = function () { cutLib = null; ko(new Error("Détourage indisponible.")); }; document.head.appendChild(s); })); }
+  function loadCut() { return cutLib || (cutLib = new Promise(function (ok, ko) { var s = document.createElement("script"); s.src = "../assets/js/cutout.js?v=3"; s.onload = ok; s.onerror = function () { cutLib = null; ko(new Error("Détourage indisponible.")); }; document.head.appendChild(s); })); }
   /* ================= Image engine (client-side resize + WebP) ================= */
   window.AAM_IMG = {
     prepare: function (file) {
@@ -230,14 +230,14 @@
       (withText ? "<input class='r-text' value='" + esc(item.blurb || item.description || "") + "' placeholder='Description courte' maxlength='300' aria-label='Description'>" : "") +
       "<input type='hidden' class='r-id' value='" + esc(item.id || "") + "'><button type='button' class='x' data-rm aria-label='Supprimer'>×</button></li>";
   }
-  var FAM_COL = { light: "#734e3b", bowls: "#345f4f", lamps: "#344f6d", objects: "#876438", onyx: "#60674d" };
+  var FAM_COL = {};   // every family stands on the same dark ground unless a colour is chosen here
   function renderCats() {
     $("#jc-list").innerHTML = journal.categories.map(function (c) { return rowEdit(c, true, "Nom de la catégorie"); }).join("") || "";
     var fams = A().families();
     $("#pf-list").innerHTML = fams.map(function (f) {
       var n = A().products().filter(function (p) { return p.family === f.id; }).length;
-      var col = f.color || FAM_COL[f.id] || "#5f524c";
-      return rowEdit(f, true, "Nom de la famille").replace("<button", "<input type='color' class='r-col' value='" + esc(col) + "' data-def='" + esc(FAM_COL[f.id] || "#5f524c") + "' title='Couleur de fond derrière les pièces' aria-label='Couleur de fond'>" + (f.id === "light" ? "" : "<label class='check small'><input type='checkbox' class='r-glow'" + (f.glow ? " checked" : "") + "> S'allume</label>") + "<button").replace("</li>", "<small class='muted cnt'>" + n + " produit(s)</small></li>");
+      var col = f.color || FAM_COL[f.id] || "#342721";
+      return rowEdit(f, true, "Nom de la famille").replace("<button", "<input type='color' class='r-col' value='" + esc(col) + "' data-def='" + esc(FAM_COL[f.id] || "#342721") + "' title='Couleur de fond derrière les pièces' aria-label='Couleur de fond'>" + (f.id === "light" ? "" : "<label class='check small'><input type='checkbox' class='r-glow'" + (f.glow ? " checked" : "") + "> S'allume</label>") + "<button").replace("</li>", "<small class='muted cnt'>" + n + " produit(s)</small></li>");
     }).join("");
   }
   function readRows(ul, textKey) { return $$("li", ul).map(function (li) { var o = { id: $(".r-id", li).value, name: $(".r-name", li).value.trim() }; o[textKey] = ($(".r-text", li) || { value: "" }).value.trim(); var c = $(".r-col", li), gl = $(".r-glow", li); if (c) o.color = c.value === c.getAttribute("data-def") ? "" : c.value; if (gl) o.glow = gl.checked; return o; }).filter(function (o) { return o.name; }); }
@@ -251,10 +251,10 @@
 
   /* ================= Templates ================= */
   var TPL = [
-    { id: "light", name: "Galerie claire", desc: "Fond clair, pièces sur leurs couleurs. Le style actuel.", sw: ["#fafaf8", "#734e3b", "#2e1f1a", "#345f4f"] },
-    { id: "night", name: "Galerie nuit", desc: "Fond sombre chaud, la sélénite ressort comme éclairée.", sw: ["#1d1310", "#734e3b", "#f2ede6", "#fbb863"] },
-    { id: "sand", name: "Sable de l'Atlas", desc: "Tons sable et terre, plus chaleureux et marocain.", sw: ["#f6eee1", "#734e3b", "#2e1f1a", "#345f4f"] },
-    { id: "stone", name: "Pierre grise", desc: "Gris minéral neutre, très sobre et contemporain.", sw: ["#f1f4f5", "#344f6d", "#1b2226", "#5f524c"] }
+    { id: "light", name: "Galerie claire", desc: "Fond clair, pièces éclairées sur fond brun sombre. Le style actuel.", sw: ["#fafaf8", "#342721", "#2e1f1a", "#345f4f"] },
+    { id: "night", name: "Galerie nuit", desc: "Fond sombre chaud, la sélénite ressort comme éclairée.", sw: ["#1d1310", "#342721", "#f2ede6", "#fbb863"] },
+    { id: "sand", name: "Sable de l'Atlas", desc: "Tons sable et terre, plus chaleureux et marocain.", sw: ["#f6eee1", "#342721", "#2e1f1a", "#345f4f"] },
+    { id: "stone", name: "Pierre grise", desc: "Gris minéral neutre, très sobre et contemporain.", sw: ["#f1f4f5", "#342721", "#1b2226", "#5f524c"] }
   ];
   function renderTemplates() {
     var cur = site.theme || "light";

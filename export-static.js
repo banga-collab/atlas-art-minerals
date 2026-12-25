@@ -41,6 +41,8 @@ function copyDir(src, dst, rel) {
       if (r.status === 503) throw new Error("Le mode maintenance est activé : désactivez-le avant de publier.");
     }
     html = html.replace(/<link rel="canonical" href="http:\/\/localhost[^"]*">\n?/g, "").replace(/<meta property="og:url" content="http:\/\/localhost[^"]*">\n?/g, "");
+    if (pg === "article.html") html = html.replace(/<link rel="canonical"[^>]*>\n?/, "").replace(/<meta property="og:url"[^>]*>\n?/, "");   // one file for every article
+    if (pg === "quote.html") html = html.replace(" We also keep a copy of your request so we can reply to you.", "");   // no server here: nothing is stored
     if (base) html = html.replace(/content="\/assets\//g, 'content="' + base + "/assets/");
     fs.writeFileSync(path.join(OUT, pg), html);
   }
